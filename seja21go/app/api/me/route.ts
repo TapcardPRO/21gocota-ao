@@ -11,13 +11,22 @@ export async function GET() {
 export async function PATCH(req:Request) {
  const u=await user(); if(!u) return NextResponse.json({error:"Não autenticado"},{status:401});
  const b=await req.json();
- const allowed=["full_name","slug","whatsapp","photo_url","instagram_url","facebook_url","bio"];
- const values=allowed.map(k=>b[k]??null);
  if(!b.full_name || !b.slug) return NextResponse.json({error:"Nome e endereço do site são obrigatórios."},{status:400});
  const slug=String(b.slug).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+ const photo=typeof b.photo_url==="string"?b.photo_url:"";
+ if(photo && photo.length>2_100_000) return NextResponse.json({error:"A imagem é muito grande. Escolha uma imagem menor que 1,5 MB."},{status:413});
+ if(photo && !/^data:image\\/(png|jpeg|webp|gif);base64,/.test(photo) && !/^https:\\/\\//.test(photo)) return NextResponse.json({error:"Formato de imagem inválido."},{status:400});
+ const values=[
+  String(b.full_name).slice(0,120),slug,
+  b.whatsapp?String(b.whatsapp).slice(0,40):null,
+  photo||null,
+  b.instagram_url?String(b.instagram_url).slice(0,500):null,
+  b.facebook_url?String(b.facebook_url).slice(0,500):null,
+  b.bio?String(b.bio).slice(0,500):null
+ ];
  try {
-  const q=await pool.query("UPDATE consultants SET full_name=$1, slug=$2, whatsapp=$3, photo_url=$4, instagram_url=$5, facebook_url=$6, bio=$7, updated_at=now() WHERE auth_user_id=$8 RETURNING *",[String(b.full_name).slice(0,120),slug,...values.slice(2).map(v=>v===null?null:String(v).slice(0,500)),u.id]);
+  const q=await pool.query("UPDATE consultants SET full_name=$1, slug=$2, whatsapp=$3, photo_url=$4, instagram_url=$5, facebook_url=$6, bio=$7, updated_at=now() WHERE auth_user_id=$8 RETURNING *",[...values,u.id]);
   if(!q.rowCount) return NextResponse.json({error:"Seu perfil ainda não foi criado. Solicite ao administrador."},{status:404});
   return NextResponse.json({profile:q.rows[0]});
- } catch(e) { return NextResponse.json({error:"Não foi possível salvar. Verifique se o endereço do site já está em uso."},{status:409}); }
+ } catch { return NextResponse.json({error:"Não foi possível salvar. Verifique se o endereço do site já está em uso."},{status:409}); }
 }
