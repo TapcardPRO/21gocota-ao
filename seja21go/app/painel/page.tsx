@@ -1,28 +1,11 @@
-import { auth } from "@/lib/auth/server";
-import { redirect } from "next/navigation";
-import { Suspense } from "react";
-import { LogOut, ShieldCheck, Globe, UserRound, CreditCard, Settings } from "lucide-react";
-
-async function PanelContent() {
-  const { data } = await auth.getSession();
-  if (!data?.user) redirect("/login");
-  return <main className="dashboard">
-    <aside className="sidebar">
-      <div className="brand-mark"><span>21</span><b>GO!</b></div>
-      <p className="side-label">PLATAFORMA</p>
-      <a className="nav-active"><UserRound size={18}/> Visão geral</a>
-      <a><Globe size={18}/> Meu site</a>
-      <a><CreditCard size={18}/> Minha licença</a>
-      <a><Settings size={18}/> Configurações</a>
-      <div className="side-bottom"><ShieldCheck size={17}/> Ambiente seguro</div>
-    </aside>
-    <section className="main-area">
-      <header className="topbar"><div><span className="eyebrow">ÁREA DO CONSULTOR</span><h1>Painel de controle</h1></div><span className="user-chip">{data.user.name || data.user.email}</span></header>
-      <div className="welcome"><div><span className="eyebrow">SEJA BEM-VINDO</span><h2>Sua jornada começa aqui.</h2><p>Em breve você poderá personalizar seu site, receber cotações e acompanhar sua licença em um só lugar.</p></div><div className="welcome-icon">21<span>GO!</span></div></div>
-      <div className="stat-grid"><article><span>MEU SITE</span><strong>Em configuração</strong><small>Seu endereço exclusivo será criado aqui.</small></article><article><span>LICENÇA</span><strong>Aguardando ativação</strong><small>Validade de 12 meses por licença.</small></article><article><span>COTAÇÕES</span><strong>—</strong><small>Os contatos recebidos aparecerão aqui.</small></article></div>
-      <section className="setup-card"><span className="eyebrow">PRÓXIMOS PASSOS</span><h3>Prepare seu perfil profissional</h3><p>Estamos estruturando os recursos para você cadastrar seus dados, foto, WhatsApp e redes sociais.</p><div className="progress"><span/></div><small>Estrutura inicial da plataforma</small></section>
-      <footer>Seja 21 Go · Proteção Patrimonial · Plataforma do Consultor</footer>
-    </section>
-  </main>;
+import { currentUser } from "@/lib/session";
+import ProfileEditor from "./ProfileEditor";
+import LeadsPanel from "./LeadsPanel";
+import { UserRound, Globe, CreditCard, Settings, ShieldCheck } from "lucide-react";
+export default async function PanelPage(){
+ const user=await currentUser();
+ return <main className="dashboard"><aside className="sidebar"><div className="brand-mark"><span>21</span><b>GO!</b></div><p className="side-label">PLATAFORMA</p><a className="nav-active"><UserRound size={18}/> Visão geral</a><a href="#perfil"><Globe size={18}/> Meu site</a><a href="#licenca"><CreditCard size={18}/> Minha licença</a><a href="#perfil"><Settings size={18}/> Configurações</a><div className="side-bottom"><ShieldCheck size={17}/> Ambiente seguro</div></aside>
+ <section className="main-area"><header className="topbar"><div><span className="eyebrow">ÁREA DO CONSULTOR</span><h1>Painel de controle</h1></div><span className="user-chip">{user.name||user.email}</span></header>
+ <div className="welcome"><div><span className="eyebrow">SEJA BEM-VINDO</span><h2>Sua jornada começa aqui.</h2><p>Gerencie seu perfil, seu site e acompanhe as cotações recebidas.</p></div><div className="welcome-icon">21<span>GO!</span></div></div>
+ <div id="perfil"><ProfileEditor/></div><div id="licenca" className="setup-card"><span className="eyebrow">SUA LICENÇA</span><h3>Licença de 12 meses</h3><p>O status e a validade da sua licença serão exibidos após o cadastro e ativação pelo administrador.</p></div><LeadsPanel/><footer>Seja 21 Go · Proteção Patrimonial · Plataforma do Consultor</footer></section></main>;
 }
-export default function PanelPage() { return <Suspense fallback={<div className="loading">Carregando seu painel…</div>}><PanelContent/></Suspense>; }
