@@ -12,10 +12,11 @@ export async function PATCH(req:Request) {
  const u=await user(); if(!u) return NextResponse.json({error:"Não autenticado"},{status:401});
  const b=await req.json();
  if(!b.full_name || !b.slug) return NextResponse.json({error:"Nome e endereço do site são obrigatórios."},{status:400});
- const slug=String(b.slug).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+ const slug=String(b.slug).toLowerCase().normalize("NFD").replaceAll(" ","-").replace(/[^a-z0-9-]/g,"").replace(/-+/g,"-").replace(/^-|-$/g,"");
  const photo=typeof b.photo_url==="string"?b.photo_url:"";
- if(photo && photo.length>2_100_000) return NextResponse.json({error:"A imagem é muito grande. Escolha uma imagem menor que 1,5 MB."},{status:413});
- if(photo && !/^data:image\\/(png|jpeg|webp|gif);base64,/.test(photo) && !/^https:\\/\\//.test(photo)) return NextResponse.json({error:"Formato de imagem inválido."},{status:400});
+ if(photo.length>2_100_000) return NextResponse.json({error:"A imagem é muito grande. Escolha uma imagem menor que 1,5 MB."},{status:413});
+ const validPhoto=!photo || (photo.startsWith("data:image/") && photo.includes(";base64,")) || photo.startsWith("https://");
+ if(!validPhoto) return NextResponse.json({error:"Formato de imagem inválido."},{status:400});
  const values=[
   String(b.full_name).slice(0,120),slug,
   b.whatsapp?String(b.whatsapp).slice(0,40):null,
