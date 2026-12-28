@@ -32,6 +32,6 @@ export default function ProfileEditor(){
    {p.photo_url&&<div className="photo-actions"><img src={p.photo_url} alt="Foto selecionada"/><button type="button" className="remove-photo" onClick={()=>change("photo_url","")}>Remover foto</button></div>}
    <button disabled={busy}>{busy?"Salvando…":"Salvar meu site"}</button>{msg&&<small>{msg}</small>}
   </form>
-  {p.slug&&<div className="site-address"><strong>Endereço público do seu site</strong><a href={"/"+p.slug} target="_blank" rel="noreferrer">/{p.slug} ↗</a><a href="/login">Área de acesso à plataforma</a></div>}
+  {p.slug&&<div className="site-address"><strong>Endereço público do seu site</strong><a href={"/"+p.slug} target="_blank" rel="noreferrer">/{p.slug} ↗</a><a href="/painel/visualizar">Visualizar página completa</a><a href="/login">Acesso à plataforma do consultor</a></div>}
  </section>;
 }
