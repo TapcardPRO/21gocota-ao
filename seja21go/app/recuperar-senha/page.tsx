@@ -1,0 +1,10 @@
+"use client";
+import {useState} from "react";
+import {useSearchParams} from "next/navigation";
+import {Suspense} from "react";
+import {authClient} from "@/lib/auth/client";
+function ResetContent(){const params=useSearchParams();const token=params.get("token");const [email,setEmail]=useState(""),[password,setPassword]=useState(""),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
+ async function request(e:React.FormEvent){e.preventDefault();setBusy(true);setMsg("");try{await authClient.requestPasswordReset({email,redirectTo:window.location.origin+"/recuperar-senha"});setMsg("Se o e-mail estiver cadastrado, você receberá as instruções para definir sua senha.");}catch{setMsg("Não foi possível solicitar agora. Tente novamente.");}finally{setBusy(false);}}
+ async function reset(e:React.FormEvent){e.preventDefault();if(!token)return;setBusy(true);setMsg("");try{await authClient.resetPassword({newPassword:password,token});setMsg("Senha definida. Você já pode entrar na plataforma.");}catch{setMsg("Link inválido ou expirado. Solicite um novo e-mail.");}finally{setBusy(false);}}
+ return <main className="auth-shell"><section className="auth-card"><div className="brand-mark"><span>21</span><b>GO!</b></div><p className="eyebrow">RECUPERAÇÃO DE ACESSO</p><h1>{token?"Defina sua senha":"Primeiro acesso ou senha esquecida"}</h1>{token?<form onSubmit={reset}><label>Nova senha</label><input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 8 caracteres"/><button disabled={busy}>{busy?"Salvando…":"Definir senha"}</button></form>:<form onSubmit={request}><label>E-mail cadastrado</label><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="seu@email.com"/><button disabled={busy}>{busy?"Enviando…":"Enviar instruções"}</button></form>}{msg&&<p className="muted">{msg}</p>}<p className="help"><a href="/login">Voltar ao login</a></p></section></main>}
+export default function ResetPage(){return <Suspense fallback={<div className="loading">Carregando…</div>}><ResetContent/></Suspense>}
