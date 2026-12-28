@@ -1,0 +1,3 @@
+"use client";
+import {useEffect,useState} from "react";
+export default function LeadsPanel(){const [leads,setLeads]=useState<any[]>([]);useEffect(()=>{fetch("/api/leads").then(r=>r.json()).then(x=>setLeads(x.leads||[])).catch(()=>{});},[]);return <section className="setup-card"><span className="eyebrow">OPORTUNIDADES</span><h3>Cotações recebidas</h3>{leads.length===0?<p className="muted">Suas novas cotações aparecerão aqui.</p>:<div className="lead-list">{leads.map(l=><article key={l.id}><b>{l.customer_name}</b><span>{l.phone} · {l.vehicle_type||"Veículo"} {l.vehicle_model||""}</span><small>{new Date(l.created_at).toLocaleString("pt-BR")}</small></article>)}</div>}</section>}

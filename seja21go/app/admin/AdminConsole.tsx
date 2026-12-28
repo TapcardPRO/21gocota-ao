@@ -1,0 +1,9 @@
+"use client";
+import {useEffect,useState} from "react";
+export default function AdminConsole(){
+ const [rows,setRows]=useState<any[]>([]),[error,setError]=useState(""),[loading,setLoading]=useState(true),[busy,setBusy]=useState("");
+ async function load(){setLoading(true);try{const r=await fetch("/api/admin/consultants");const j=await r.json();if(!r.ok)throw Error(j.error);setRows(j.consultants||[]);}catch(e:any){setError(e.message);}finally{setLoading(false);}}
+ useEffect(()=>{load();},[]);
+ async function activate(id:string,status:"active"|"blocked"){setBusy(id);setError("");try{const r=await fetch("/api/admin/consultants/"+id+"/license",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({status})});const j=await r.json();if(!r.ok)throw Error(j.error);await load();}catch(e:any){setError(e.message);}finally{setBusy("");}}
+ return <><div className="admin-actions"><button onClick={load}>Atualizar lista</button></div>{error&&<p className="error">{error}</p>}{loading?<p>Carregando consultores…</p>:rows.length===0?<p className="muted">Nenhum consultor cadastrado. Para adicionar, primeiro crie a identidade de acesso no Neon Auth e depois vincule o ID do usuário ao perfil.</p>:<div className="table-wrap"><table><thead><tr><th>Consultor</th><th>Site</th><th>Licença</th><th>Validade</th><th>Ações</th></tr></thead><tbody>{rows.map(x=><tr key={x.id}><td><b>{x.full_name}</b><small>{x.auth_user_id}</small></td><td>/{x.slug}</td><td>{x.license_status||"Sem licença"}</td><td>{x.expires_at?new Date(x.expires_at).toLocaleDateString("pt-BR"):"—"}</td><td><button disabled={busy===x.id} onClick={()=>activate(x.id,"active")}>Ativar +12 meses</button><button className="secondary" disabled={busy===x.id} onClick={()=>activate(x.id,"blocked")}>Bloquear</button></td></tr>)}</tbody></table></div>}</>;
+}
