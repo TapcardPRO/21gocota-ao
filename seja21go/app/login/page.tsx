@@ -32,7 +32,7 @@ export default function LoginPage() {
         {error && <p className="error">{error}</p>}
         <button disabled={busy}>{busy ? "Entrando..." : "Entrar na plataforma"}</button>
       </form>
-      <p className="help">Acesso liberado somente para consultores cadastrados. Para receber ou recuperar seu acesso, fale com o administrador.</p>
+      <p className="help"><a href="/recuperar-senha">Esqueci minha senha / Primeiro acesso</a><br/>Acesso liberado somente para consultores cadastrados.</p>
       <small>SEJA 21 GO · PLATAFORMA DE CONSULTORES</small>
     </section>
   </main>;
