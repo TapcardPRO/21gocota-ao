@@ -7,7 +7,7 @@ declare global {
 
 export default function MetaPixel({pixelIds}:{pixelIds:(string|null|undefined)[]}){
  useEffect(()=>{
-  const ids=Array.from(new Set([process.env.NEXT_PUBLIC_META_PIXEL_ID,...pixelIds].map(x=>String(x||"").trim()).filter(x=>/^\\d{5,30}$/.test(x))));
+  const ids=Array.from(new Set([process.env.NEXT_PUBLIC_META_PIXEL_ID,...pixelIds].map(x=>String(x||"").trim()).filter(x=>/^\d{5,30}$/.test(x))));
   if(!ids.length)return;
   const w=window;
   if(!w.fbq){
