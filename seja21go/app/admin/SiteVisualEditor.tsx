@@ -44,7 +44,9 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
   const next=j.edits||{elements:{}};setEdits(next);
   const doc=frame.current?.contentDocument;if(doc)applyEdits(doc,next);
  },[slug]);
+ useEffect(()=>{if(!slug&&consultants[0]?.slug)setSlug(consultants[0].slug);},[slug,consultants]);
  useEffect(()=>{loadEdits().catch(e=>setMessage(e.message));},[loadEdits]);
+ useEffect(()=>{const doc=frame.current?.contentDocument;if(doc)applyEdits(doc,edits);},[edits]);
  const save=useCallback(async(next:Edits)=>{
   setBusy(true);setMessage("Salvando alterações…");
   try{const r=await fetch("/api/admin/site-edits",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug,edits:next})});const j=await r.json();if(!r.ok)throw Error(j.error||"Falha ao salvar.");setEdits(next);setMessage("Alterações salvas e publicadas na página.");}
