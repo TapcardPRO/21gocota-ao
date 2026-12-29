@@ -895,3 +895,20 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
     padding:5px 8px;
   }
 }
+
+/* Cabeçalho usa somente o símbolo oficial enviado pelo usuário */
+.public-landing .public-nav .public-brand img{
+  width:66px;
+  height:66px;
+  padding:0;
+  background:transparent;
+  border-radius:0;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .public-landing .public-nav .public-brand img{
+    width:56px;
+    height:56px;
+    padding:0;
+  }
+}
