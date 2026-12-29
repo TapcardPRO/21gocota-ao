@@ -6,7 +6,7 @@ import PublicVisualEdits from "./PublicVisualEdits";
 import PlansSection from "./PlansSection";
 import ComparisonsSection from "./ComparisonsSection";
 import {ShieldCheck,Car,Bike,Truck,Headset,CheckCircle2,ArrowRight,ClipboardCheck,MessageCircle,Star,MapPin,ChevronDown,Users,Link2,Instagram,Facebook} from "lucide-react";
-function socialHref(value:string| null | undefined,network:"instagram"|"facebook"){const raw=String(value||"").trim();if(!raw)return "";if(/^https?:\\/\\//i.test(raw))return raw;const clean=raw.replace(/^@/,"").replace(/^\\/+|\\/+$/g,"");if(!clean)return "";return network==="instagram"?"https://www.instagram.com/"+clean+"/":"https://www.facebook.com/"+clean;}\nexport const runtime="nodejs";
+function socialHref(value:string| null | undefined,network:"instagram"|"facebook"){const raw=String(value||"").trim();if(!raw)return "";if(raw.startsWith("http://")||raw.startsWith("https://"))return raw;const clean=raw.replace(/^@/,"").replace(/^\/+|\/+$/g,"");if(!clean)return "";return network==="instagram"?"https://www.instagram.com/"+clean+"/":"https://www.facebook.com/"+clean;}
 export default async function ConsultantSite({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
  const q=await pool.query("SELECT c.full_name,c.slug,c.whatsapp,c.photo_url,c.instagram_url,c.facebook_url,c.bio,c.hero_media_type,c.hero_media_url FROM consultants c JOIN LATERAL (SELECT status,expires_at FROM licenses WHERE consultant_id=c.id ORDER BY created_at DESC LIMIT 1) l ON true WHERE c.slug=$1 AND c.active=true AND l.status='active' AND l.expires_at>now()",[slug]);
