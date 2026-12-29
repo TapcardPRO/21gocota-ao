@@ -16,7 +16,7 @@ Placa: "+(body.plate||"Não informada")+"\
 Passagem por leilão, sinistro ou ex-táxi: "+body.auction_or_claim+"\
 Uso como táxi ou aplicativo: "+body.taxi_or_app+"\
 Telefone: "+body.phone+"\
-Mensagem: "+(body.message||"Sem observações"));window.location.href="https://wa.me/"+phone+"?text="+text;setMsg("Cotação registrada. Abrindo o WhatsApp do consultor…");}
+Mensagem: "+(body.message||"Sem observações"));window.dispatchEvent(new Event("meta-pixel-contact"));window.location.href="https://wa.me/"+phone+"?text="+text;setMsg("Cotação registrada. Abrindo o WhatsApp do consultor…");}
    else setMsg("Cotação registrada, mas o consultor ainda não cadastrou um WhatsApp válido.");
    form.reset();
   }catch(e:any){setMsg(e.message||"Não foi possível enviar.");}finally{setBusy(false);}
