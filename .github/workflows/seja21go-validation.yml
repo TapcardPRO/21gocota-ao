@@ -1,0 +1,36 @@
+name: Seja 21 Go validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "seja21go/**"
+      - ".github/workflows/seja21go-validation.yml"
+  push:
+    branches: [feature/21go-branding-media]
+    paths:
+      - "seja21go/**"
+      - ".github/workflows/seja21go-validation.yml"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: seja21go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: seja21go/package-lock.json
+      - run: npm install
+      - run: npx tsc --noEmit
+        env:
+          NEON_AUTH_BASE_URL: https://example.neon.tech
+          NEON_AUTH_COOKIE_SECRET: validation-only-secret-validation-only-secret
+          DATABASE_URL: postgres://user:password@localhost:5432/validation
+      - run: npm run build
+        env:
+          NEON_AUTH_BASE_URL: https://example.neon.tech
+          NEON_AUTH_COOKIE_SECRET: validation-only-secret-validation-only-secret
+          DATABASE_URL: postgres://user:password@localhost:5432/validation
