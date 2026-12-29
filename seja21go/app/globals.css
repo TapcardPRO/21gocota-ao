@@ -852,3 +852,26 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .public-landing .model-how .model-eyebrow{color:#ffc184}
 .public-landing .model-how .model-steps> b,
 .public-landing .model-how .model-steps article>b{color:#ffc184}
+
+
+/* Ajustes pontuais comprovados na captura: aviso da cotação e logo do rodapé */
+.public-landing .model-quote .quote-assurance,
+.public-landing .model-quote .quote-assurance *{
+  color:#29445e !important;
+}
+.public-landing .model-quote .quote-assurance{
+  background:#fff;
+  border-color:#d7e1eb;
+}
+.public-landing .model-footer>img{
+  display:block;
+  width:160px;
+  height:auto;
+  padding:7px 9px;
+  border-radius:8px;
+  background:#fff;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .public-landing .model-footer>img{width:145px}
+}
