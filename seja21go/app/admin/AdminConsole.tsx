@@ -1,13 +1,14 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import type {FormEvent} from "react";
+import SiteVisualEditor from "./SiteVisualEditor";
 
 type Consultant={id:string;auth_user_id:string;full_name:string;slug:string;whatsapp?:string|null;active:boolean;license_status?:string|null;expires_at?:string|null;leads_count?:number};
 type Lead={id:string;customer_name:string;phone:string;vehicle_type?:string;vehicle_model?:string;vehicle_year?:string;plate?:string;message?:string;status?:string;created_at:string;consultant_name:string;consultant_slug:string};
 type Stats={consultants:number;active_consultants:number;active_licenses:number;leads:number;month_leads:number;pending_licenses:number};
 type FinanceTx={id:string;category:string;description:string;amount_cents:number;status:"paid"|"pending"|"cancelled";paid_at?:string|null;created_at:string;consultant_id?:string|null;consultant_name?:string|null};
 type FinanceSummary={received_cents:number;billed_cents:number;pending_income_cents:number;paid_entries:number;pending_entries:number;paid_entries_month:number;received_month_cents:number};
-const tabs=[["overview","Visão geral"],["consultants","Consultores"],["leads","Cotações e leads"],["finance","Financeiro"]] as const;
+const tabs=[["overview","Visão geral"],["consultants","Consultores"],["leads","Cotações e leads"],["finance","Financeiro"],["editor","Editor visual"]] as const;
 
 export default function AdminConsole(){
  const [tab,setTab]=useState<string>("overview");
@@ -81,6 +82,7 @@ export default function AdminConsole(){
     <div className="admin-list-tools"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar por cliente, telefone, placa ou consultor"/><span>{filteredLeads.length} cotação(ões)</span></div>
     <div className="admin-table-wrap"><table><thead><tr><th>Cliente</th><th>Veículo</th><th>Placa</th><th>Consultor</th><th>Recebida em</th><th>Status</th></tr></thead><tbody>{filteredLeads.map(x=><tr key={x.id}><td><b>{x.customer_name}</b><small>{x.phone}</small></td><td>{[x.vehicle_type,x.vehicle_model,x.vehicle_year].filter(Boolean).join(" · ")||"—"}</td><td>{x.plate||"—"}</td><td>{x.consultant_name}<small>/{x.consultant_slug}</small></td><td>{fmt(x.created_at)}</td><td><span className="status-pill">{x.status||"Nova"}</span></td></tr>)}{filteredLeads.length===0&&<tr><td colSpan={6}>Nenhuma cotação encontrada.</td></tr>}</tbody></table></div>
    </div>}
+   {tab==="editor"&&<div className="admin-section"><SiteVisualEditor consultants={rows.map(({id,full_name,slug})=>({id,full_name,slug}))}/></div>}
   </>}
  </section>;
 }
