@@ -1788,3 +1788,35 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .site-editor-undo span{font-size:22px;line-height:1}
 .site-editor-undo:hover:not(:disabled){background:#f1f5f9;border-color:#9aaabd}
 .site-editor-undo:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Banner principal: centraliza o vídeo em celulares e preserva o enquadramento */
+@media(max-width:760px){
+ .public-landing .model-hero-inner{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  justify-items:center!important;
+  align-items:center!important;
+ }
+ .public-landing .model-hero-media{
+  display:block!important;
+  width:100%!important;
+  max-width:460px!important;
+  min-width:0!important;
+  justify-self:center!important;
+  align-self:center!important;
+  margin:0 auto!important;
+  box-sizing:border-box!important;
+ }
+ .public-landing .model-hero-media>video,
+ .public-landing .model-hero-media>img{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height: min(68vh,560px)!important;
+  margin:0 auto!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+ }
+}
