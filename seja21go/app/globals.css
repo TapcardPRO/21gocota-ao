@@ -1662,3 +1662,28 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .quote-modal-card .public-quote-choice input:focus-visible+span{
  outline:3px solid #174b78;outline-offset:2px;
 }
+
+
+/* Redes sociais no cabeçalho, ao lado da simulação */
+.public-landing .model-nav-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:10px!important;flex:0 0 auto!important;white-space:nowrap!important;
+}
+.public-landing .model-nav-social{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:40px!important;height:40px!important;flex:0 0 40px!important;
+ border:1px solid #ffffff35!important;border-radius:50%!important;
+ background:#ffffff12!important;color:#fff!important;
+ transition:background .2s ease,transform .2s ease,border-color .2s ease!important;
+}
+.public-landing .model-nav-social:hover{
+ background:#f28a2e!important;border-color:#f28a2e!important;transform:translateY(-2px);
+}
+.public-landing .model-nav-social svg{width:19px!important;height:19px!important;stroke-width:2.2!important}
+.public-landing .model-nav-actions .public-nav-cta{margin:0!important}
+@media(max-width:560px){
+ .public-landing .model-nav-actions{gap:6px!important}
+ .public-landing .model-nav-social{width:34px!important;height:34px!important;flex-basis:34px!important}
+ .public-landing .model-nav-social svg{width:17px!important;height:17px!important}
+ .public-landing .model-nav-actions .public-nav-cta{font-size:9px!important;padding:10px 9px!important}
+}
