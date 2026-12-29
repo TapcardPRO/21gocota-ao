@@ -1763,3 +1763,17 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  }
  .public-landing .public-nav .model-nav-actions .model-instagram-link svg{width:19px!important;height:19px!important}
 }
+
+
+/* Botão de saída da conta do consultor */
+.consultant-sidebar .consultant-logout{
+ display:flex;align-items:center;gap:12px;width:100%;min-height:44px;
+ padding:0 12px;border:0;border-radius:10px;background:transparent;
+ color:#a64b32;font-size:12px;font-weight:750;text-align:left;
+ cursor:pointer;transition:background .18s,color .18s;
+}
+.consultant-sidebar .consultant-logout:hover{background:#fff1ed;color:#8f2f1c}
+.consultant-sidebar .consultant-logout:disabled{opacity:.6;cursor:wait}
+@media(max-width:760px){
+ .consultant-sidebar .consultant-logout{flex:0 0 auto;width:auto;min-height:38px;padding:0 10px;font-size:10px;white-space:nowrap}
+}
