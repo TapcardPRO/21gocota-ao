@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
+import type {FormEvent} from "react";
 
 type Consultant={id:string;auth_user_id:string;full_name:string;slug:string;whatsapp?:string|null;active:boolean;license_status?:string|null;expires_at?:string|null;leads_count?:number};
 type Lead={id:string;customer_name:string;phone:string;vehicle_type?:string;vehicle_model?:string;vehicle_year?:string;plate?:string;message?:string;status?:string;created_at:string;consultant_name:string;consultant_slug:string};
@@ -29,7 +30,7 @@ export default function AdminConsole(){
  useEffect(()=>{load();},[]);
  const filtered=useMemo(()=>rows.filter(x=>[x.full_name,x.slug,x.auth_user_id,x.whatsapp||""].join(" ").toLowerCase().includes(search.toLowerCase())),[rows,search]);
  const filteredLeads=useMemo(()=>leads.filter(x=>[x.customer_name,x.phone,x.plate||"",x.vehicle_model||"",x.consultant_name].join(" ").toLowerCase().includes(search.toLowerCase())),[leads,search]);
- async function saveConsultant(e:React.FormEvent){
+ async function saveConsultant(e:FormEvent){
   e.preventDefault();setBusy("create");setError("");setNotice("");
   try{const r=await fetch("/api/admin/consultants",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});const j=await r.json();if(!r.ok)throw Error(j.error||"Não foi possível cadastrar.");setNotice("Consultor vinculado com sucesso.");setForm({full_name:"",email:"",slug:"",whatsapp:""});setShowForm(false);await load();}
   catch(e:any){setError(e.message);}finally{setBusy("");}
