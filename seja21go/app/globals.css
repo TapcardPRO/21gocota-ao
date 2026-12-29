@@ -1009,3 +1009,57 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .public-landing .model-footer-bottom a{color:#ffad62!important;font-weight:700}
 @media(max-width:900px){.public-landing .public-nav{flex-wrap:wrap!important;justify-content:space-between!important}.public-landing .public-nav nav{order:3;flex-basis:100%;overflow-x:auto;justify-content:flex-start!important;padding:8px 0}.public-landing .model-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}
 @media(max-width:560px){.public-landing .public-nav{min-height:72px!important;padding:8px 14px!important}.public-landing .public-nav .public-brand{flex-basis:158px!important;width:158px!important;height:55px!important}.public-landing .public-nav .public-brand img.brand-logo{width:155px!important;height:52px!important}.public-landing .public-nav-cta{font-size:10px!important;padding:10px 11px!important}.public-landing .public-nav nav{gap:18px!important}.public-landing .model-footer{padding:34px 20px 18px!important}.public-landing .model-footer-main{grid-template-columns:1fr 1fr;gap:24px 18px}.public-landing .model-footer-brand{grid-column:1/-1;max-width:230px}.public-landing .model-footer-bottom{margin-top:25px;align-items:flex-start;flex-direction:column;gap:10px}}
+
+
+/* Ajuste final do cabeçalho público: full bleed e nome legível da associação */
+.public-landing .public-nav{
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  border-radius:0!important;
+  background:#071b35!important;
+}
+.public-landing .public-nav .public-brand{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  gap:10px!important;
+}
+.public-landing .public-nav .public-brand img.brand-logo{
+  width:68px!important;
+  height:66px!important;
+  max-width:68px!important;
+  flex:0 0 68px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+}
+.public-landing .public-brand-name{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:3px!important;
+  white-space:nowrap!important;
+  color:#fff!important;
+  line-height:1!important;
+}
+.public-landing .public-brand-name strong{
+  display:block!important;
+  color:#fff!important;
+  font-size:25px!important;
+  font-weight:900!important;
+  letter-spacing:-.8px!important;
+}
+.public-landing .public-brand-name small{
+  display:block!important;
+  color:#e8edf3!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:1.15px!important;
+}
+@media(max-width:560px){
+  .public-landing .public-nav .public-brand{gap:7px!important}
+  .public-landing .public-nav .public-brand img.brand-logo{width:52px!important;height:52px!important;max-width:52px!important;flex-basis:52px!important}
+  .public-landing .public-brand-name strong{font-size:20px!important}
+  .public-landing .public-brand-name small{font-size:7px!important;letter-spacing:.8px!important}
+}
