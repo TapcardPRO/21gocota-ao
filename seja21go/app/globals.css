@@ -367,3 +367,42 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .model-plan-footnote{font-size:11px}
 @media(max-width:900px){.model-mutualism-grid{gap:16px}.model-mutualism-grid article{padding:25px 18px}}
 @media(max-width:760px){.model-mutualism{padding:58px 18px}.model-mutualism-grid{grid-template-columns:1fr;gap:14px}.model-mutualism-grid article{min-height:210px}.model-plan-card li{font-size:12px}.model-plan-title-row h3{font-size:19px}}
+
+
+/* Comparativos de planos e chamada final */
+.model-comparisons{position:relative;overflow:hidden;padding:78px 24px 84px;background:#eaf0f7}
+.model-comparisons:before{content:"";position:absolute;inset:-25%;pointer-events:none;opacity:.32;background:repeating-radial-gradient(circle at 50% 45%,transparent 0 145px,#fff 147px 225px,transparent 227px 300px)}
+.model-comparison-inner{position:relative;max-width:1120px;margin:auto}
+.model-comparisons .model-heading{margin-bottom:28px}
+.model-comparisons .model-heading h2{color:#10477d;font-size:28px}
+.model-comparisons .model-heading>p{color:#526b84}
+.model-table-wrap{overflow:auto;border:1px solid #dce5ee;border-radius:15px;background:#fff;box-shadow:0 12px 28px #102f4d12}
+.model-compare-table{width:100%;min-width:700px;border-collapse:separate;border-spacing:0;font-size:12px}
+.model-compare-table th,.model-compare-table td{height:41px;padding:10px 13px;border-right:1px solid #e9eef3;border-bottom:1px solid #e9eef3;text-align:center;color:#637184;white-space:normal}
+.model-compare-table thead th{height:43px;background:#104f8b;color:#fff;font-weight:800}
+.model-compare-table thead th:first-child{width:28%;text-align:left;border-radius:13px 0 0 0}
+.model-compare-table thead th:last-child{border-radius:0 13px 0 0;border-right:0}
+.model-compare-table tbody th{width:28%;text-align:left;background:#fbfcfd;color:#354b62;font-size:11px;font-weight:600}
+.model-compare-table tbody tr:last-child th,.model-compare-table tbody tr:last-child td{border-bottom:0}
+.model-compare-table tr td:last-child{border-right:0}
+.model-compare-table .compare-featured{background:#f0f4f9;color:#ad590c;font-weight:800}
+.model-compare-table thead .compare-featured{background:#104f8b;color:#f5a34e}
+.compare-check{width:16px;height:16px;color:#b65d0b;stroke-width:3}
+.compare-no{width:15px;height:15px;color:#c4ccd4;stroke-width:2}
+.model-market-heading{margin-top:68px!important}
+.model-market-table{min-width:560px}
+.model-market-table thead th:first-child{width:29%}
+.model-market-table thead th svg{width:14px;height:14px;vertical-align:middle;margin-right:5px}
+.model-market-table td{height:43px}
+.model-join-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:75px;padding:36px 40px;border-radius:15px;background:linear-gradient(100deg,#071b35eF,#0c3154d9),url('/21go-banner-car.jpg') center/cover no-repeat;color:#fff;box-shadow:0 16px 34px #071b3528}
+.model-join-banner:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#071b3520,transparent 70%)}
+.model-join-banner>div{position:relative;z-index:1}
+.model-join-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #ffffff50;border-radius:5px;color:#e7f0f8;font-size:9px;font-weight:800;letter-spacing:.8px}
+.model-join-kicker svg{width:13px;height:13px}
+.model-join-banner h2{margin:12px 0 7px;color:#fff;font-size:30px;letter-spacing:-.7px}
+.model-join-banner p{margin:0;color:#dce6ef;font-size:12px}
+.model-join-actions{display:grid;gap:9px;min-width:210px}
+.model-join-actions>a{justify-content:center;white-space:nowrap}
+.model-join-actions>a svg{width:16px;height:16px}
+.model-join-whatsapp{display:inline-flex;align-items:center;gap:8px;padding:14px 17px;border-radius:9px;background:#087d6b;color:#fff;font-size:12px;font-weight:800}
+@media(max-width:760px){.model-comparisons{padding:58px 14px}.model-comparisons .model-heading h2{font-size:25px}.model-table-wrap{border-radius:11px}.model-compare-table{font-size:10px}.model-compare-table th,.model-compare-table td{padding:9px 10px;height:39px}.model-market-heading{margin-top:50px!important}.model-join-banner{align-items:stretch;flex-direction:column;margin-top:48px;padding:25px 21px}.model-join-banner h2{font-size:25px}.model-join-actions{min-width:0;width:100%}.model-join-actions>a{width:100%}}
