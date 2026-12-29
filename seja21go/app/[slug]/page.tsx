@@ -1,6 +1,7 @@
 import {notFound} from "next/navigation";
 import {pool} from "@/lib/db";
 import QuoteForm from "./QuoteForm";
+import PublicVisualEdits from "./PublicVisualEdits";
 import PlansSection from "./PlansSection";
 import ComparisonsSection from "./ComparisonsSection";
 import {ShieldCheck,Car,Bike,Truck,Headset,CheckCircle2,ArrowRight,ClipboardCheck,MessageCircle,Star,MapPin,ChevronDown,Users,Link2} from "lucide-react";
@@ -18,7 +19,7 @@ export default async function ConsultantSite({params}:{params:Promise<{slug:stri
   ["Quando receberei o retorno?","Após o envio, você poderá continuar o atendimento pelo WhatsApp do consultor responsável por esta página."],
   ["Onde consulto as condições da proteção?","O consultor apresentará as opções, condições e regulamento aplicáveis antes de qualquer contratação."]
  ];
- return <main className="public-landing">
+ return <main className="public-landing"><PublicVisualEdits slug={slug}/>
   <header className="public-nav"><a href="#inicio" className="public-brand"><span className="public-brand-symbol"><img className="brand-logo" src="/21go-logo.svg" alt=""/></span><span className="public-brand-name"><strong>21 Go!</strong><small>PROTEÇÃO PATRIMONIAL</small></span></a><nav><a href="#mutualismo">Mutualismo</a><a href="#coberturas">Coberturas</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#comparativos">Comparativos</a><a href="#faq">Dúvidas</a></nav><a className="public-nav-cta" href="#cotacao">Faça sua simulação <ArrowRight size={15}/></a></header>
   <section className="model-hero" id="inicio"><div className="model-hero-glow"/><div className="model-hero-inner"><div className="model-hero-copy"><span className="model-eyebrow"><ShieldCheck size={15}/> 21 GO · PROTEÇÃO PATRIMONIAL</span><h1>Proteção para seguir seu caminho com mais <em>tranquilidade.</em></h1><p>Conheça as opções de proteção patrimonial e assistência para seu veículo. Faça sua simulação com atendimento direto de um consultor.</p><div className="model-hero-actions"><a className="model-primary" href="#cotacao">Fazer minha simulação <ArrowRight size={17}/></a>{wa&&<a className="model-whatsapp" href={wa} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Falar no WhatsApp</a>}</div><div className="model-hero-proof"><span><CheckCircle2/> Atendimento com consultor</span><span><CheckCircle2/> Cotação sem compromisso</span></div></div><div className="model-hero-media">{p.hero_media_url&&p.hero_media_type==="image"?<img src={p.hero_media_url} alt="Destaque do consultor"/>:p.hero_media_url&&p.hero_media_type==="video"?<video src={p.hero_media_url} controls playsInline preload="metadata"/>:<div className="model-hero-logo"><img className="brand-logo" src="/21go-logo.svg" alt="21 Go! Proteção Veicular"/></div>}<div className="model-consultant-chip">{p.photo_url?<img src={p.photo_url} alt={p.full_name}/>:<span>{String(p.full_name||"21").slice(0,1).toUpperCase()}</span>}<div><small>SEU CONSULTOR</small><b>{p.full_name}</b></div><CheckCircle2/></div></div></div><div className="model-hero-bottom"><span><MapPin/> Atendimento conforme disponibilidade da associação</span><span><ShieldCheck/> Consulte as condições com seu consultor</span></div></section>
 
