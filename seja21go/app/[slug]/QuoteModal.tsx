@@ -29,7 +29,7 @@ export default function QuoteModal({slug,whatsapp}:{slug:string;whatsapp?:string
  },[open]);
  if(!open)return null;
  return <div className="quote-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
-  <section className="quote-modal-card" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" style={{backgroundImage:"linear-gradient(rgba(255,255,255,.91),rgba(255,255,255,.94)),url("+portraitBackground+")",backgroundSize:"cover",backgroundPosition:"center 12%"}}>
+  <section className="quote-modal-card" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" style={{backgroundImage:"linear-gradient(rgba(7,27,53,.58),rgba(7,27,53,.76)),url("+portraitBackground+")",backgroundSize:"cover",backgroundPosition:"center 12%"}}>
    <button className="quote-modal-close" type="button" aria-label="Fechar simulação" onClick={()=>setOpen(false)}><X size={21}/></button>
    <div className="quote-modal-heading"><span><ShieldCheck size={16}/> SIMULAÇÃO GRATUITA</span><h2 id="quote-modal-title">Faça sua cotação</h2><p>Preencha os dados para receber o atendimento do consultor 21 Go.</p></div>
    <QuoteForm slug={slug} whatsapp={whatsapp}/>
