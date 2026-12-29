@@ -24,8 +24,8 @@ export async function POST(req:Request) {
  const full=String(b.full_name||"").trim().slice(0,120);
  const email=String(b.email||"").trim().toLowerCase();
  const password=String(b.password||"");
- const slug=String(b.slug||full).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
- if(full.length<2||!/^\\S+@\\S+\\.\\S+$/.test(email)||password.length<8||slug.length<2)
+ const slug=String(b.slug||full).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+ if(full.length<2||!/^\S+@\S+\.\S+$/.test(email)||password.length<8||slug.length<2)
   return NextResponse.json({error:"Informe nome, e-mail válido, senha com pelo menos 8 caracteres e endereço exclusivo."},{status:400});
  try {
   const existing=await pool.query('SELECT id FROM neon_auth."user" WHERE lower(email)=lower($1) LIMIT 1',[email]);
@@ -35,7 +35,7 @@ export async function POST(req:Request) {
   // Managed Better Auth exposes the Admin plugin endpoint. Forward the signed-in
   // administrator's session cookie so Neon can authorize this operation.
   const incomingHeaders=await headers();
-  const authResponse=await fetch(`${process.env.NEON_AUTH_BASE_URL!.replace(/\\/$/,"")}/admin/create-user`,{
+  const authResponse=await fetch(`${process.env.NEON_AUTH_BASE_URL!.replace(/\/$/,"")}/admin/create-user`,{
    method:"POST",
    headers:{
     "content-type":"application/json",
