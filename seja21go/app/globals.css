@@ -88,3 +88,24 @@
 .admin-empty{padding:24px;background:#fff;border:1px dashed #d4deea;border-radius:12px;color:var(--muted);font-size:13px}
 .admin-error{padding:12px 14px;border-radius:9px;background:#fff0ee;color:#a32b20;border:1px solid #f4d1cd;font-size:12px;margin:14px 0}
 @media(max-width:760px){.admin-wrap{padding:22px 14px 40px}.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-metrics article{padding:15px}.admin-metrics article strong{font-size:25px}.admin-heading{align-items:flex-start;flex-direction:column}.admin-form-grid{grid-template-columns:1fr}.admin-search{align-items:flex-start;flex-direction:column}.admin-tabs{overflow:auto;flex-wrap:nowrap}.admin-tabs button{white-space:nowrap}.admin-logo{width:min(100%,230px)}}
+
+
+/* Refinamento visual do portal: marca transparente e painel mais leve */
+.brand-logo,.sidebar-logo,.admin-logo,.public-logo{background:transparent!important;border-radius:0!important;object-fit:contain}
+.brand-logo{width:min(100%,280px);max-height:120px;margin:0 auto 24px}
+.sidebar{background:#fff;color:var(--navy);border-right:1px solid var(--line);padding:28px 20px}
+.sidebar .side-label{color:#8392a4}
+.sidebar a{color:#52657a}
+.sidebar .nav-active{background:#edf3f8;color:var(--navy);border-left:3px solid var(--orange)}
+.side-bottom{color:#718096}
+.sidebar-logo{width:100%;max-width:190px;height:auto;margin:0 0 30px}
+.admin-logo{width:min(100%,280px);max-height:118px}
+.public-logo{width:min(100%,360px);max-height:150px}
+.main-area{max-width:1480px}
+.welcome{box-shadow:0 12px 28px #102f4d12}
+.setup-card{box-shadow:0 6px 20px #102f4d08}
+@media(max-width:760px){
+ .sidebar{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
+ .sidebar-logo{width:132px;min-width:132px;max-width:132px;margin:0 8px 0 0}
+ .brand-logo{width:min(100%,250px)}
+}
