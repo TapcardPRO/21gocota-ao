@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">21 Go! Proteção Veicular</title>
+<rect width="512" height="512" fill="#084487"/>
+<g fill="none" stroke="#f5a018" stroke-width="18" stroke-linecap="round">
+<path d="M126 344 A94 94 0 1 1 216 344"/>
+<path d="M126 344 A94 94 0 0 1 53 250"/>
+<path d="M91 307 A59 59 0 1 1 151 307"/>
+</g>
+<path d="M183 238c-18 0-33 15-33 33 0 26 33 59 33 59s33-33 33-59c0-18-15-33-33-33z" fill="#b4d900"/>
+<circle cx="183" cy="271" r="17" fill="#084487"/>
+<path d="M157 316l-13 17c-5 7 0 15 8 15h7l15-21z" fill="#f5a018"/>
+<g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="800">
+<text x="236" y="267" font-size="91" letter-spacing="-5">21 Go!</text>
+<text x="238" y="309" font-size="23" letter-spacing="-1.2">PROTEÇÃO VEICULAR</text>
+</g>
+</svg>
