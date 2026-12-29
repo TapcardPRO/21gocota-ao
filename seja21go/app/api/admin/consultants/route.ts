@@ -25,7 +25,7 @@ export async function POST(req:Request) {
  const slug=String(b.slug||full).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
  if(full.length<2||!/^\S+@\S+\.\S+$/.test(email)||slug.length<2) return NextResponse.json({error:"Informe nome, e-mail de acesso e endereço exclusivo."},{status:400});
  try {
-  const account=await pool.query("SELECT id FROM neon_auth.user WHERE lower(email)=lower($1) LIMIT 1",[email]);
+  const account=await pool.query("SELECT id FROM neon_auth."user" WHERE lower(email)=lower($1) LIMIT 1",[email]);
   if(!account.rowCount) return NextResponse.json({error:"Não encontrei uma conta Neon Auth com esse e-mail. Primeiro crie o acesso do consultor no sistema de autenticação e depois faça o vínculo aqui."},{status:404});
   const authId=account.rows[0].id;
   const created=await pool.query("INSERT INTO consultants(auth_user_id,full_name,slug,whatsapp) VALUES($1,$2,$3,$4) RETURNING id,auth_user_id,full_name,slug,active,created_at",[authId,full,slug,b.whatsapp?String(b.whatsapp).slice(0,40):null]);
