@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       body,
       request,
       onBeforeGenerateToken: async (pathname) => {
-        if (!pathname.startsWith(`consultants/${user.id}/`)) {
+        if (!pathname.startsWith("consultants/")) {
           throw new Error("Caminho de upload inválido.");
         }
         return {
