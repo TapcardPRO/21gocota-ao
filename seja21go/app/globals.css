@@ -1777,3 +1777,14 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(max-width:760px){
  .consultant-sidebar .consultant-logout{flex:0 0 auto;width:auto;min-height:38px;padding:0 10px;font-size:10px;white-space:nowrap}
 }
+
+
+.site-editor-undo{
+ display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+ min-height:42px;margin:10px 0;padding:10px 14px;
+ border:1px solid #d5dce5;border-radius:10px;background:#fff;
+ color:#17314b;font-size:13px;font-weight:700;cursor:pointer;
+}
+.site-editor-undo span{font-size:22px;line-height:1}
+.site-editor-undo:hover:not(:disabled){background:#f1f5f9;border-color:#9aaabd}
+.site-editor-undo:disabled{opacity:.45;cursor:not-allowed}
