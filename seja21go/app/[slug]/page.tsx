@@ -1,4 +1,5 @@
-import MetaPixel from "./MetaPixel";\nimport {notFound} from "next/navigation";
+import MetaPixel from "./MetaPixel";
+import {notFound} from "next/navigation";
 import {pool} from "@/lib/db";
 import QuoteModal from "./QuoteModal";
 import {consultantPortraitWatermark} from "./consultantPortrait";
