@@ -39,6 +39,7 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
  const frame=useRef<HTMLIFrameElement>(null);
  const fileInput=useRef<HTMLInputElement>(null);
  const drag=useRef<{el:HTMLElement;startX:number;startY:number;originX:number;originY:number;selector:string}|null>(null);
+ const history=useRef<Edits[]>([]);
  const loadEdits=useCallback(async()=>{
   if(!slug)return;
   const r=await fetch("/api/admin/site-edits?slug=global",{cache:"no-store"});
@@ -50,11 +51,25 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
  useEffect(()=>{loadEdits().catch(e=>setMessage(e.message));},[loadEdits]);
  useEffect(()=>{const doc=frame.current?.contentDocument;if(doc)applyEdits(doc,edits);},[edits]);
  const save=useCallback(async(next:Edits)=>{
+  history.current=[...history.current.slice(-49),edits];
   setBusy(true);setMessage("Salvando alterações…");
   try{const r=await fetch("/api/admin/site-edits",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:"global",edits:next})});const j=await r.json();if(!r.ok)throw Error(j.error||"Falha ao salvar.");setEdits(next);setMessage("Padrão global salvo e aplicado a todos os consultores.");}
   catch(e:any){setMessage(e.message||"Erro ao salvar.");}
   finally{setBusy(false);}
  },[slug]);
+ const undo=async()=>{
+  if(busy||!history.current.length)return;
+  const previous=history.current[history.current.length-1];
+  setBusy(true);setMessage("Desfazendo última alteração…");
+  try{
+   const r=await fetch("/api/admin/site-edits",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:"global",edits:previous})});
+   const j=await r.json();if(!r.ok)throw Error(j.error||"Não foi possível desfazer.");
+   history.current=history.current.slice(0,-1);setEdits(previous);
+   const doc=frame.current?.contentDocument;if(doc)applyEdits(doc,previous);
+   setMessage("Última alteração desfeita para todos os consultores.");
+  }catch(e:any){setMessage(e.message||"Erro ao desfazer.");}
+  finally{setBusy(false);}
+ };
  const updateEdit=(selector:string,patch:Edit)=>{
   const next:Edits={elements:{...edits.elements,[selector]:{...(edits.elements[selector]||{}),...patch}}};
   setEdits(next);const doc=frame.current?.contentDocument;let el:Element|null=null;try{el=doc?.querySelector(selector)||null}catch{}
@@ -142,6 +157,7 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
      <button type="button" onClick={saveText} disabled={busy}>Salvar texto</button>
     </>}
     <div className="site-editor-status" role="status">{busy?"Processando…":message}</div>
+    <button className="site-editor-undo" type="button" onClick={undo} disabled={busy||history.current.length===0}><span aria-hidden="true">↶</span> Desfazer última edição</button>
     <button className="site-editor-save" type="button" onClick={()=>save(edits)} disabled={busy}>Salvar e publicar tudo</button>
     <button className="site-editor-reset" type="button" onClick={async()=>{if(!confirm("Remover todas as alterações do padrão global?"))return;await save({elements:{}});setSelected(null);}}>Desfazer todas as edições</button>
    </aside>
