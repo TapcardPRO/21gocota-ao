@@ -46,7 +46,8 @@ export default function ProfileEditor() {
     }catch(error:any){setMsg(error?.message||"Não foi possível recortar a imagem.");}
     finally{setCropBusy(false);}
   }
-  async function uploadMedia(file:File,target:MediaField){
+  async function uploadMedia(file:File|undefined,target:MediaField){
+    if(!file)return;
     const isVideo=target==="hero_media_url"&&p?.hero_media_type==="video";
     if(isVideo&&!["video/mp4","video/webm","video/quicktime"].includes(file.type)){setMsg("Escolha um vídeo MP4, WebM ou MOV.");return;}
     const limit=isVideo?50:10;if(file.size>limit*1024*1024){setMsg(`O arquivo deve ter até ${limit} MB.`);return;}
