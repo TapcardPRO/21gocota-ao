@@ -15,9 +15,7 @@
     "react-dom": "latest",
     "lucide-react": "latest",
     "@vercel/blob": "latest",
-    "react-easy-crop": "latest",
-    "@ffmpeg/ffmpeg": "0.12.15",
-    "@ffmpeg/util": "0.12.2"
+    "react-easy-crop": "latest"
   },
   "devDependencies": {
     "@types/node": "latest",
