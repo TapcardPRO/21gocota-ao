@@ -1591,3 +1591,43 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .public-landing .model-plan-card ul{grid-template-columns:1fr;gap:10px}
  .public-landing .model-market-heading{margin:55px 0 22px!important}
 }
+
+
+/* Leitura reforçada na seção Como funciona */
+.public-landing .model-how .model-steps article{
+ background:#fff!important;
+ border:1px solid #d5e0e9!important;
+ box-shadow:0 12px 30px rgba(7,27,53,.09)!important;
+}
+.public-landing .model-how .model-steps article>b{
+ color:#b95612!important;
+ font-size:16px!important;
+ font-weight:950!important;
+ opacity:1!important;
+}
+.public-landing .model-how .model-steps article>b:after{
+ background:#e98231!important;
+ height:3px!important;
+}
+.public-landing .model-how .model-steps article>span{
+ background:#eaf1f7!important;
+ border:1px solid #d8e3ed!important;
+ color:#0b4773!important;
+}
+.public-landing .model-how .model-steps h3{
+ color:#102f4c!important;
+ font-weight:900!important;
+}
+.public-landing .model-how .model-steps p{
+ color:#405970!important;
+ font-size:13px!important;
+ line-height:1.8!important;
+}
+.public-landing .model-how .model-heading h2{color:#0b2948!important}
+.public-landing .model-how .model-heading>p{color:#526a80!important}
+.public-landing .model-how .model-eyebrow{color:#b85b19!important}
+@media(max-width:760px){
+ .public-landing .model-how .model-steps article{padding:20px 17px!important}
+ .public-landing .model-how .model-steps article>b{font-size:14px!important}
+ .public-landing .model-how .model-steps p{font-size:12px!important}
+}
