@@ -8,7 +8,7 @@ export default function QuoteForm({slug,whatsapp}:{slug:string;whatsapp?:string|
   try{
    const r=await fetch("/api/public/"+slug+"/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
    const j=await r.json();if(!r.ok)throw Error(j.error||"Não foi possível enviar sua cotação.");
-   const phone=String(whatsapp||"").replace(/\\D/g,"");
+   window.dispatchEvent(new Event("meta-pixel-lead"));\n   const phone=String(whatsapp||"").replace(/\\D/g,"");
    if(phone){const text=encodeURIComponent("Olá, "+body.name+"! Acabei de solicitar uma cotação pelo seu site.\\nVeículo: "+[body.vehicle_type,body.vehicle_model,body.vehicle_year].filter(Boolean).join(" ")+"\\nPlaca: "+(body.plate||"Não informada")+"\\nPassagem por leilão, sinistro ou ex-táxi: "+body.auction_or_claim+"\\nUso como táxi ou aplicativo: "+body.taxi_or_app+"\\nTelefone: "+body.phone+"\\nMensagem: "+(body.message||"Sem observações"));window.location.href="https://wa.me/"+phone+"?text="+text;setMsg("Cotação registrada. Abrindo o WhatsApp do consultor…");}
    else setMsg("Cotação registrada, mas o consultor ainda não cadastrou um WhatsApp válido.");
    form.reset();
