@@ -338,3 +338,32 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Seção explicativa do mutualismo e acabamento dos planos por categoria */
+.model-mutualism{position:relative;overflow:hidden;padding:82px 28px;background:#eaf0f7}
+.model-mutualism:before{content:"";position:absolute;inset:-35%;pointer-events:none;opacity:.42;background:repeating-radial-gradient(circle at 50% 48%,transparent 0 145px,#fff 147px 230px,transparent 232px 300px)}
+.model-mutualism-inner{position:relative;max-width:1180px;margin:auto}
+.model-mutualism .model-heading{margin-bottom:48px}
+.model-mutualism .model-heading h2{color:#10477d}
+.model-mutualism-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.model-mutualism-grid article{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;text-align:center;border:1px solid #e6ebf1;border-radius:18px;background:#fff;box-shadow:0 10px 24px #12253b0c;transition:transform .22s ease,box-shadow .22s ease}
+.model-mutualism-grid article:hover{transform:translateY(-5px);box-shadow:0 18px 34px #12253b16}
+.model-mutualism-grid article>span{display:grid;place-items:center;width:80px;height:80px;margin-bottom:20px;border:2px solid #155184;border-radius:50%;color:#b85c0a;background:#fff}
+.model-mutualism-grid article>span svg{width:30px;height:30px;stroke-width:2.2}
+.model-mutualism-grid h3{margin:12px 0 9px;color:#10477d;font-size:20px}
+.model-mutualism-grid p{max-width:360px;margin:0;color:#758194;font-size:14px;line-height:1.7}
+.model-plan-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.model-plan-title-row>div{min-width:0}
+.model-plan-star{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#f8eee5;color:#b85c0a}
+.model-plan-star svg{width:21px;height:21px}
+.model-plan-card.featured{border-color:#d9b58e;background:linear-gradient(145deg,#fff 0%,#fffaf5 100%)}
+.model-plan-card li{font-size:12px;color:#16436c;gap:10px}
+.model-plan-card li svg{width:16px;height:16px;flex-basis:16px;padding:3px;border-radius:50%;background:#f8eee5;color:#b85c0a}
+.model-plan-card h3{font-size:21px}
+.model-plan-card>p{font-size:13px;min-height:38px}
+.model-plan-card>a{font-size:13px;padding:14px 12px}
+.model-plan-card.featured>a{background:#b95700}
+.model-plan-footnote{font-size:11px}
+@media(max-width:900px){.model-mutualism-grid{gap:16px}.model-mutualism-grid article{padding:25px 18px}}
+@media(max-width:760px){.model-mutualism{padding:58px 18px}.model-mutualism-grid{grid-template-columns:1fr;gap:14px}.model-mutualism-grid article{min-height:210px}.model-plan-card li{font-size:12px}.model-plan-title-row h3{font-size:19px}}
