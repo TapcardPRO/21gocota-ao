@@ -1171,3 +1171,19 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .quote-modal-heading h2{font-size:24px}
  .quote-modal-card .public-quote-form{gap:10px}
 }
+
+
+/* Simulação: fundo azul-marinho para destacar a foto do consultor */
+.quote-modal-card{background-color:#0b2948!important}
+.quote-modal-heading>span{color:#ffb36d!important}
+.quote-modal-heading h2{color:#fff!important}
+.quote-modal-heading p{color:#e0eaf4!important}
+.quote-modal-card .public-quote-form{
+ background:rgba(255,255,255,.96)!important;
+ border:1px solid rgba(255,255,255,.72)!important;
+ border-radius:15px!important;
+ padding:20px!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.16)!important;
+}
+.quote-modal-card .public-quote-form h3{color:#17334d!important}
+@media(max-width:600px){.quote-modal-card .public-quote-form{padding:15px!important}}
