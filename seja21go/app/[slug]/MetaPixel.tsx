@@ -7,7 +7,8 @@ declare global {
 
 export default function MetaPixel({pixelIds}:{pixelIds:(string|null|undefined)[]}){
  useEffect(()=>{
-  const ids=Array.from(new Set([process.env.NEXT_PUBLIC_META_PIXEL_ID,...pixelIds].map(x=>String(x||"").trim()).filter(x=>/^\d{5,30}$/.test(x))));
+  // Cada página pública utiliza exclusivamente o Pixel cadastrado pelo próprio consultor.
+  const ids=Array.from(new Set(pixelIds.map(x=>String(x||"").trim()).filter(x=>/^\d{5,30}$/.test(x))));
   if(!ids.length)return;
   const w=window;
   if(!w.fbq){
@@ -17,9 +18,14 @@ export default function MetaPixel({pixelIds}:{pixelIds:(string|null|undefined)[]
    document.head.appendChild(script);
   }
   ids.forEach(id=>{w.fbq?.("init",id);w.fbq?.("track","PageView")});
-  const lead=()=>ids.forEach(id=>w.fbq?.("track","Lead"));
+  const lead=()=>ids.forEach(()=>w.fbq?.("track","Lead"));
+  const contact=()=>ids.forEach(()=>w.fbq?.("track","Contact"));
   window.addEventListener("meta-pixel-lead",lead);
-  return ()=>window.removeEventListener("meta-pixel-lead",lead);
+  window.addEventListener("meta-pixel-contact",contact);
+  return ()=>{
+   window.removeEventListener("meta-pixel-lead",lead);
+   window.removeEventListener("meta-pixel-contact",contact);
+  };
  },[pixelIds.join(",")]);
  return null;
 }
