@@ -19,10 +19,18 @@ export default function MetaPixel({pixelIds}:{pixelIds:(string|null|undefined)[]
   }
   ids.forEach(id=>{w.fbq?.("init",id);w.fbq?.("track","PageView")});
   const lead=()=>ids.forEach(()=>w.fbq?.("track","Lead"));
+  const handleClick=(event:MouseEvent)=>{
+   const target=event.target as HTMLElement|null;
+   const link=target?.closest("a[href]") as HTMLAnchorElement|null;
+   if(!link)return;
+   try{const url=new URL(link.href);if(["wa.me","www.wa.me","api.whatsapp.com","web.whatsapp.com"].includes(url.hostname))ids.forEach(()=>w.fbq?.("track","Contact"));}catch{}
+  };
   const contact=()=>ids.forEach(()=>w.fbq?.("track","Contact"));
+  document.addEventListener("click",handleClick,true);
   window.addEventListener("meta-pixel-lead",lead);
   window.addEventListener("meta-pixel-contact",contact);
   return ()=>{
+   document.removeEventListener("click",handleClick,true);
    window.removeEventListener("meta-pixel-lead",lead);
    window.removeEventListener("meta-pixel-contact",contact);
   };
