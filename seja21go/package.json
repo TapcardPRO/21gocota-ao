@@ -14,7 +14,8 @@
     "react": "latest",
     "react-dom": "latest",
     "lucide-react": "latest",
-    "@vercel/blob": "latest"
+    "@vercel/blob": "latest",
+    "react-easy-crop": "latest"
   },
   "devDependencies": {
     "@types/node": "latest",
