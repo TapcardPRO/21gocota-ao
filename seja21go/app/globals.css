@@ -1189,6 +1189,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(max-width:600px){.quote-modal-card .public-quote-form{padding:15px!important}}
 
 
+
 /* Marca d'água do consultor no banner principal */
 .model-hero-watermark{
  position:absolute;z-index:0;right:24%;bottom:0;height:94%;width:auto;max-width:48%;
@@ -1196,6 +1197,20 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  mix-blend-mode:screen;pointer-events:none;user-select:none;
  filter:saturate(.82) contrast(1.06);
 }
+/* Em telas menores, mantém a foto na área superior do banner, sem cobrir o vídeo */
 @media(max-width:760px){
- .model-hero-watermark{right:0;height:68%;max-width:78%;opacity:.16}
+ .model-hero{isolation:isolate}
+ .model-hero-watermark{
+  right:2%;left:auto;top:0;bottom:auto;
+  height:auto;width:auto;
+  max-height:250px;max-width:58vw;
+  object-fit:contain;object-position:top right;
+  opacity:.17;mix-blend-mode:screen;
+ }
+ .model-hero-inner{position:relative;z-index:1}
+ .model-hero-copy{position:relative;z-index:1}
+ .model-hero-media{position:relative;z-index:2}
+}
+@media(max-width:420px){
+ .model-hero-watermark{right:0;max-height:210px;max-width:54vw;opacity:.14}
 }
