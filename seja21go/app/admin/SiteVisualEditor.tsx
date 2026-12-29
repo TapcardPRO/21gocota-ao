@@ -9,9 +9,11 @@ function selectorFor(el:Element,doc:Document){
  const parts:string[]=[];let node:Element|null=el;
  while(node&&node!==doc.body){
   const tag=node.tagName.toLowerCase();
-  const parent=node.parentElement;
+  const parent: Element | null = node.parentElement;
   if(!parent){parts.unshift(tag);break;}
-  const siblings=Array.from(parent.children).filter(x=>x.tagName===node!.tagName);
+  const currentTag = node.tagName;
+  const siblings: Element[] = Array.from(parent.children as HTMLCollectionOf<Element>)
+   .filter((sibling: Element) => sibling.tagName === currentTag);
   parts.unshift(tag+":nth-of-type("+(siblings.indexOf(node)+1)+")");
   node=parent;
  }
