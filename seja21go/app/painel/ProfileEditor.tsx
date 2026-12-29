@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Cropper from "react-easy-crop";
 import { upload } from "@vercel/blob/client";
+import { convertMovToMp4 } from "./convertMovToMp4";
 
 type MediaField = "photo_url" | "hero_media_url";
 type Area = { x:number; y:number; width:number; height:number };
@@ -49,14 +50,21 @@ export default function ProfileEditor() {
   async function uploadMedia(file:File|undefined,target:MediaField){
     if(!file)return;
     const isVideo=target==="hero_media_url"&&p?.hero_media_type==="video";
-    if(isVideo&&!["video/mp4","video/webm","video/quicktime"].includes(file.type)){setMsg("Escolha um vídeo MP4, WebM ou MOV.");return;}
+    const isMov=file.type==="video/quicktime"||/\.mov$/i.test(file.name);
+    if(isVideo&&!["video/mp4","video/webm","video/quicktime"].includes(file.type)&&!isMov){setMsg("Escolha um vídeo MP4, WebM ou MOV.");return;}
     const limit=isVideo?50:10;if(file.size>limit*1024*1024){setMsg(`O arquivo deve ter até ${limit} MB.`);return;}
-    setUploading(target);setProgress(0);setMsg("Enviando arquivo para a biblioteca…");
+    setUploading(target);setProgress(0);
     try{
-      const safeName=file.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9._-]/g,"-");
-      const blob=await upload(`consultants/${target}/${Date.now()}-${safeName}`,file,{access:"public",handleUploadUrl:"/api/media/upload",onUploadProgress:event=>setProgress(Math.round(event.percentage))});
+      let uploadFile=file;
+      if(isVideo&&isMov){
+        setMsg("Preparando o conversor de vídeo no navegador…");
+        uploadFile=await convertMovToMp4(file,value=>{setProgress(Math.round(value*0.7));setMsg(`Convertendo MOV para MP4… ${value}%`);});
+      }
+      const safeName=uploadFile.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9._-]/g,"-");
+      setMsg(isMov?"Conversão concluída. Enviando MP4…":"Enviando arquivo para a biblioteca…");
+      const blob=await upload(`consultants/${target}/${Date.now()}-${safeName}`,uploadFile,{access:"public",handleUploadUrl:"/api/media/upload",onUploadProgress:event=>setProgress((isMov?70:0)+Math.round(event.percentage*(isMov?0.3:1)))});
       setP((x:any)=>({...x,[target]:blob.url}));setMsg("Arquivo enviado! Confira a prévia e clique em “Salvar meu site”.");
-    }catch(error:any){setMsg(error?.message||"Não foi possível enviar o arquivo. Confira a conexão do Blob.");}
+    }catch(error:any){setMsg(error?.message||"Não foi possível converter ou enviar o vídeo. Tente um MOV menor ou MP4.");}
     finally{setUploading(null);setProgress(0);}
   }
   async function copyLink(){try{await navigator.clipboard.writeText(siteUrl);setMsg("Link do seu site copiado!");}catch{setMsg("Não foi possível copiar automaticamente. Selecione e copie o endereço.");}}
