@@ -30,9 +30,29 @@ export async function POST(req:Request) {
  try {
   const existing=await pool.query('SELECT id FROM neon_auth."user" WHERE lower(email)=lower($1) LIMIT 1',[email]);
   if(existing.rowCount) return NextResponse.json({error:"Já existe uma conta com esse e-mail."},{status:409});
-  // Managed Better Auth Admin API: creates the credential and user in one operation.
-  const createdAuth=await auth.api.createUser({body:{email,password,name:full,role:"user"},headers:await headers()});
-  const authId=(createdAuth as any)?.user?.id||(createdAuth as any)?.id;
+  const slugExists=await pool.query("SELECT id FROM consultants WHERE slug=$1 LIMIT 1",[slug]);
+  if(slugExists.rowCount) return NextResponse.json({error:"O endereço público já está em uso."},{status:409});
+  // Managed Better Auth exposes the Admin plugin endpoint. Forward the signed-in
+  // administrator's session cookie so Neon can authorize this operation.
+  const incomingHeaders=await headers();
+  const authResponse=await fetch(`${process.env.NEON_AUTH_BASE_URL!.replace(/\\/$/,"")}/admin/create-user`,{
+   method:"POST",
+   headers:{
+    "content-type":"application/json",
+    cookie:incomingHeaders.get("cookie")||"",
+    origin:new URL(req.url).origin,
+   },
+   body:JSON.stringify({email,password,name:full,role:"user"}),
+   cache:"no-store",
+  });
+  const authPayload=await authResponse.json().catch(()=>({}));
+  if(!authResponse.ok) {
+   const authMessage=String(authPayload?.message||authPayload?.error||"");
+   if(authResponse.status===401||authResponse.status===403) return NextResponse.json({error:"O Neon Auth não autorizou a criação. Confirme que a conta administrativa possui a função admin no Neon."},{status:403});
+   if(authResponse.status===409) return NextResponse.json({error:"Já existe uma conta com esse e-mail."},{status:409});
+   throw new Error(authMessage||`Falha no Neon Auth (${authResponse.status}).`);
+  }
+  const authId=authPayload?.user?.id||authPayload?.id;
   if(!authId) throw new Error("A autenticação não retornou o identificador da conta.");
   const created=await pool.query("INSERT INTO consultants(auth_user_id,full_name,slug,whatsapp) VALUES($1,$2,$3,$4) RETURNING id,auth_user_id,full_name,slug,active,created_at",[authId,full,slug,b.whatsapp?String(b.whatsapp).slice(0,40):null]);
   await pool.query("INSERT INTO admin_audit_log(actor_auth_user_id,action,target_type,target_id,details) VALUES($1,'consultant_created','consultant',$2,$3)",[u.id,created.rows[0].id,JSON.stringify({email})]);
