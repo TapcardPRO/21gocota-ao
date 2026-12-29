@@ -5,7 +5,7 @@ import {consultantPortraitWatermark} from "./consultantPortrait";
 import PublicVisualEdits from "./PublicVisualEdits";
 import PlansSection from "./PlansSection";
 import ComparisonsSection from "./ComparisonsSection";
-import {ShieldCheck,Car,Bike,Truck,Headset,CheckCircle2,ArrowRight,ClipboardCheck,MessageCircle,Star,MapPin,ChevronDown,Users,Link2,Instagram,Facebook} from "lucide-react";
+import {ShieldCheck,Car,Bike,Truck,Headset,CheckCircle2,ArrowRight,ClipboardCheck,MessageCircle,Star,MapPin,ChevronDown,Users,Link2,Instagram} from "lucide-react";
 function socialHref(value:string| null | undefined,network:"instagram"|"facebook"){const raw=String(value||"").trim();if(!raw)return "";if(raw.startsWith("http://")||raw.startsWith("https://"))return raw;const clean=raw.replace(/^@/,"").replace(/^\/+|\/+$/g,"");if(!clean)return "";return network==="instagram"?"https://www.instagram.com/"+clean+"/":"https://www.facebook.com/"+clean;}
 export default async function ConsultantSite({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
