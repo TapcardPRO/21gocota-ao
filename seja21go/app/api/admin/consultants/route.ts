@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { headers } from "next/headers";
 import { auth } from "@/lib/auth/server";
 import { pool } from "@/lib/db";
 import { isAdmin } from "@/lib/session";
@@ -22,17 +23,24 @@ export async function POST(req:Request) {
  const b=await req.json();
  const full=String(b.full_name||"").trim().slice(0,120);
  const email=String(b.email||"").trim().toLowerCase();
- const slug=String(b.slug||full).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
- if(full.length<2||!/^\S+@\S+\.\S+$/.test(email)||slug.length<2) return NextResponse.json({error:"Informe nome, e-mail de acesso e endereço exclusivo."},{status:400});
+ const password=String(b.password||"");
+ const slug=String(b.slug||full).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+ if(full.length<2||!/^\\S+@\\S+\\.\\S+$/.test(email)||password.length<8||slug.length<2)
+  return NextResponse.json({error:"Informe nome, e-mail válido, senha com pelo menos 8 caracteres e endereço exclusivo."},{status:400});
  try {
-  const account=await pool.query('SELECT id FROM neon_auth."user" WHERE lower(email)=lower($1) LIMIT 1',[email]);
-  if(!account.rowCount) return NextResponse.json({error:"Não encontrei uma conta Neon Auth com esse e-mail. Primeiro crie o acesso do consultor no sistema de autenticação e depois faça o vínculo aqui."},{status:404});
-  const authId=account.rows[0].id;
+  const existing=await pool.query('SELECT id FROM neon_auth."user" WHERE lower(email)=lower($1) LIMIT 1',[email]);
+  if(existing.rowCount) return NextResponse.json({error:"Já existe uma conta com esse e-mail."},{status:409});
+  // Managed Better Auth Admin API: creates the credential and user in one operation.
+  const createdAuth=await auth.api.createUser({body:{email,password,name:full,role:"user"},headers:await headers()});
+  const authId=(createdAuth as any)?.user?.id||(createdAuth as any)?.id;
+  if(!authId) throw new Error("A autenticação não retornou o identificador da conta.");
   const created=await pool.query("INSERT INTO consultants(auth_user_id,full_name,slug,whatsapp) VALUES($1,$2,$3,$4) RETURNING id,auth_user_id,full_name,slug,active,created_at",[authId,full,slug,b.whatsapp?String(b.whatsapp).slice(0,40):null]);
   await pool.query("INSERT INTO admin_audit_log(actor_auth_user_id,action,target_type,target_id,details) VALUES($1,'consultant_created','consultant',$2,$3)",[u.id,created.rows[0].id,JSON.stringify({email})]);
   return NextResponse.json({consultant:created.rows[0]},{status:201});
  } catch(e:any) {
-  if(e?.code==="23505") return NextResponse.json({error:"Este e-mail já está vinculado ou o endereço do site já está em uso."},{status:409});
-  return NextResponse.json({error:"Não foi possível cadastrar. Confira os dados e tente novamente."},{status:500});
+  if(e?.code==="23505") return NextResponse.json({error:"O endereço público já está em uso."},{status:409});
+  const message=String(e?.message||"");
+  if(message.toLowerCase().includes("admin")||message.toLowerCase().includes("forbidden")) return NextResponse.json({error:"A autenticação não autorizou a criação administrativa. Verifique se sua conta tem permissão de administrador no Neon Auth."},{status:403});
+  return NextResponse.json({error:"Não foi possível criar a conta do consultor. "+(message.slice(0,180)||"Confira os dados e tente novamente.")},{status:500});
  }
 }
