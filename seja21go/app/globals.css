@@ -1100,3 +1100,12 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
     height:54px!important;
   }
 }
+
+.public-landing .public-nav .public-brand .public-brand-symbol img.brand-logo{
+  width:158px!important;height:68px!important;max-width:none!important;max-height:none!important;
+}
+@media(max-width:560px){
+  .public-landing .public-nav .public-brand .public-brand-symbol img.brand-logo{
+    width:125px!important;height:54px!important;
+  }
+}
