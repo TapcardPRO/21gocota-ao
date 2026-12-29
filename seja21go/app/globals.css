@@ -912,3 +912,15 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
     padding:0;
   }
 }
+
+/* Logo oficial 21 Go — cabeçalho e rodapé */
+.public-landing .public-nav .public-brand img{
+ width:180px;height:68px;padding:0;background:transparent;border-radius:0;object-fit:contain;
+}
+.public-landing .model-footer>img{
+ width:190px;height:100px;padding:0;background:transparent;border-radius:0;object-fit:contain;
+}
+@media(max-width:760px){
+ .public-landing .public-nav .public-brand img{width:145px;height:58px}
+ .public-landing .model-footer>img{width:165px;height:88px}
+}
