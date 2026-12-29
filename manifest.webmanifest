@@ -2,7 +2,7 @@
   "name": "Igor Costa | 21 Go",
   "short_name": "21 Go",
   "description": "Proteção Patrimonial 21 Go — Igor Costa",
-  "start_url": "/",
+  "start_url": "/igor-costa",
   "scope": "/",
   "display": "standalone",
   "background_color": "#08264a",
@@ -13,6 +13,12 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/images/21go-apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
