@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
 import { pool } from "@/lib/db";
+import { isAdmin } from "@/lib/session";
 export const runtime = "nodejs";
 async function admin() {
  const {data}=await auth.getSession();
  if(!data?.user) return null;
  const u=data.user as {id:string;role?:string;roles?:string[]};
- const roles=u.roles||[u.role||""];
- return roles.some(r=>["admin","superadmin"].includes(r))?u:null;
+ return await isAdmin(u)?u:null;
 }
 export async function GET() {
  const u=await admin(); if(!u) return NextResponse.json({error:"Acesso negado"},{status:403});
