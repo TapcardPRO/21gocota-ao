@@ -451,3 +451,56 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .crop-actions button{flex:1}
  .crop-rotate button{flex:1}
 }
+
+
+/* Ajuste visual autoral da página pública — mantém conteúdo e componentes */
+.public-landing{background:#f7f9fc}
+.public-nav{border-bottom:1px solid #e7edf4;box-shadow:0 7px 24px #071b3509}
+.public-nav-cta{border-radius:7px}
+.model-hero{background:linear-gradient(118deg,#061a31 0%,#0b3156 58%,#124a75 100%)}
+.model-hero-glow{opacity:.65}
+.model-hero-media{border-radius:22px}
+.model-hero-media:has(>img),.model-hero-media:has(>video){padding:8px;border:1px solid #ffffff24;background:#ffffff0b}
+.model-hero-media>img,.model-hero-media>video{border-radius:15px}
+.model-mutualism{background:#f0f4f8}
+.model-mutualism:before{opacity:.2}
+.model-mutualism-grid{gap:18px}
+.model-mutualism-grid article{border-radius:12px;box-shadow:0 5px 18px #102f4d08}
+.model-mutualism-grid article>span{width:62px;height:62px;border:0;border-radius:16px;background:#eaf1f8;color:#b85c0a}
+.model-mutualism-grid article>span svg{width:26px;height:26px}
+.model-highlights{background:#fff}
+.model-highlight-grid{gap:14px}
+.model-highlight-grid article{border-radius:10px;border:1px solid #e8edf3;box-shadow:none}
+.model-highlight-grid article>span{border-radius:10px}
+.model-how{background:#f5f7fa}
+.model-steps article{border-radius:10px;box-shadow:none}
+.model-plans{background:#fff}
+.model-plan-tabs button{border-radius:7px}
+.model-plan-tabs button.active{background:#0d3154;border-color:#0d3154;box-shadow:0 5px 14px #0d31541c}
+.model-plan-card{border-radius:11px;box-shadow:0 5px 18px #102f4d08}
+.model-plan-card.featured{border-color:#ed9a51;background:linear-gradient(160deg,#fff 0%,#fffaf5 100%)}
+.model-plan-ribbon{border-radius:0 0 5px 5px}
+.model-plan-card>a{border-radius:6px}
+.model-comparisons{background:#f1f5f9}
+.model-comparisons:before{opacity:.16}
+.model-table-wrap{border-radius:10px;box-shadow:0 7px 20px #102f4d0a}
+.model-compare-table thead th{background:#123b61}
+.model-compare-table .compare-featured{background:#f8f1e9;color:#a6530b}
+.model-compare-table thead .compare-featured{background:#123b61;color:#ffad5d}
+.model-differential{background:linear-gradient(115deg,#08213b,#10466e)}
+.model-faq{background:#fff}
+.model-faq-list{gap:8px}
+.model-faq-list details{border-radius:8px;box-shadow:none}
+.model-consultant-section{background:#f5f7fa}
+.model-consultant-card{border-radius:12px;box-shadow:0 6px 20px #102f4d08}
+.model-quote{background:#eef3f8}
+.model-quote .public-quote-form{border-radius:12px}
+.model-footer{border-top-color:#dfe7ef}
+@media(max-width:760px){
+ .model-hero{background:linear-gradient(155deg,#061a31 0%,#0b3156 68%,#124a75 100%)}
+ .model-hero-media{padding:5px}
+ .model-mutualism-grid article{min-height:175px}
+ .model-plan-card{padding:20px 17px 17px}
+ .model-comparisons{background:#f1f5f9}
+ .model-consultant-section{padding-top:12px}
+}
