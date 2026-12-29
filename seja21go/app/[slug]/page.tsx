@@ -1,13 +1,13 @@
 import {notFound} from "next/navigation";
 import {pool} from "@/lib/db";
 import QuoteForm from "./QuoteForm";
-import {ShieldCheck,Car,Bike,Truck,Headset,CheckCircle2,ArrowRight,Clock3,ClipboardCheck,MessageCircle,Star,MapPin,ChevronDown} from "lucide-react";
+import {ShieldCheck,Car,Bike,Truck,Headset,CheckCircle2,ArrowRight,ClipboardCheck,MessageCircle,Star,MapPin,ChevronDown} from "lucide-react";
 export const runtime="nodejs";
 export default async function ConsultantSite({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
  const q=await pool.query("SELECT c.full_name,c.slug,c.whatsapp,c.photo_url,c.instagram_url,c.facebook_url,c.bio,c.hero_media_type,c.hero_media_url FROM consultants c JOIN LATERAL (SELECT status,expires_at FROM licenses WHERE consultant_id=c.id ORDER BY created_at DESC LIMIT 1) l ON true WHERE c.slug=$1 AND c.active=true AND l.status='active' AND l.expires_at>now()",[slug]);
  if(!q.rowCount)notFound();const p=q.rows[0];
- const phone=String(p.whatsapp||"").replace(/\\D/g,"");
+ const phone=String(p.whatsapp||"").replace(/\D/g,"");
  const wa=phone?"https://wa.me/"+phone:"";
  const faqs=[
   ["Como faço uma cotação?","Preencha o formulário desta página com seus dados e as informações do veículo. Sua solicitação será registrada e encaminhada ao consultor."],
