@@ -1,5 +1,18 @@
 "use client";
 import {useState} from "react";
-export default function QuoteForm({slug,whatsapp}:{slug:string;whatsapp?:string|null}){const [msg,setMsg]=useState("");const [busy,setBusy]=useState(false);
- async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setMsg("");const form=e.currentTarget;const body=Object.fromEntries(new FormData(form).entries());try{const r=await fetch("/api/public/"+slug+"/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.error);setMsg("Cotação enviada! O consultor entrará em contato.");form.reset();if(whatsapp){const text=encodeURIComponent("Olá! Acabei de enviar uma cotação pelo seu site. Meu nome é "+body.name+".");window.open("https://wa.me/"+whatsapp.replace(/\\D/g,"")+"?text="+text,"_blank","noopener,noreferrer");}}catch(e:any){setMsg(e.message||"Não foi possível enviar.");}finally{setBusy(false);}}
- return <form className="quote-form" onSubmit={submit}><h2>Faça sua cotação</h2><label>Nome completo<input name="name" required minLength={2}/></label><label>WhatsApp<input name="phone" required placeholder="(21) 99999-9999"/></label><label>Tipo de veículo<select name="vehicle_type"><option value="">Selecione</option><option>Carro</option><option>Moto</option><option>SUV</option><option>Especial</option></select></label><label>Modelo<input name="vehicle_model" placeholder="Ex.: Honda Civic"/></label><label>Ano<input name="vehicle_year" placeholder="Ano do veículo"/></label><label>Placa (opcional)<input name="plate"/></label><label>Mensagem<textarea name="message" rows={3}/></label><button disabled={busy}>{busy?"Enviando…":"Enviar minha cotação"}</button>{msg&&<p>{msg}</p>}</form>}
+import {ArrowRight,CheckCircle2} from "lucide-react";
+export default function QuoteForm({slug,whatsapp}:{slug:string;whatsapp?:string|null}){
+ const [msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
+ async function submit(e:React.FormEvent<HTMLFormElement>){
+  e.preventDefault();setBusy(true);setMsg("");const form=e.currentTarget;const body=Object.fromEntries(new FormData(form).entries());
+  try{
+   const r=await fetch("/api/public/"+slug+"/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+   const j=await r.json();if(!r.ok)throw Error(j.error||"Não foi possível enviar sua cotação.");
+   const phone=String(whatsapp||"").replace(/\\D/g,"");
+   if(phone){const text=encodeURIComponent("Olá, "+body.name+"! Acabei de solicitar uma cotação pelo seu site.\nVeículo: "+[body.vehicle_type,body.vehicle_model,body.vehicle_year].filter(Boolean).join(" ")+"\nPlaca: "+(body.plate||"Não informada")+"\nTelefone: "+body.phone+"\nMensagem: "+(body.message||"Sem observações"));window.location.href="https://wa.me/"+phone+"?text="+text;setMsg("Cotação registrada. Abrindo o WhatsApp do consultor…");}
+   else setMsg("Cotação registrada, mas o consultor ainda não cadastrou um WhatsApp válido.");
+   form.reset();
+  }catch(e:any){setMsg(e.message||"Não foi possível enviar.");}finally{setBusy(false);}
+ }
+ return <form className="public-quote-form" onSubmit={submit}><h3>Seus dados</h3><label>Nome completo<input name="name" required minLength={2} placeholder="Como podemos chamar você?"/></label><label>WhatsApp<input name="phone" required placeholder="(21) 99999-9999"/></label><div className="public-form-divider"/><h3>Sobre seu veículo</h3><label>Tipo de veículo<select name="vehicle_type" required defaultValue=""><option value="" disabled>Selecione uma opção</option><option>Carro</option><option>Moto</option><option>SUV</option><option>Especial</option></select></label><label>Modelo<input name="vehicle_model" placeholder="Ex.: Honda Civic"/></label><div className="public-form-row"><label>Ano<input name="vehicle_year" placeholder="Ano"/></label><label>Placa<input name="plate" placeholder="Opcional"/></label></div><label>Mensagem<textarea name="message" rows={3} placeholder="Observações (opcional)"/></label><button disabled={busy}>{busy?"Enviando solicitação…":"Enviar cotação"} <ArrowRight size={17}/></button>{msg&&<p className="public-form-message" role="status"><CheckCircle2 size={16}/>{msg}</p>}<small className="public-form-legal">Ao enviar, você solicita contato do consultor para dar continuidade à cotação.</small></form>;
+}
