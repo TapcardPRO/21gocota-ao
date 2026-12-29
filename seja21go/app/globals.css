@@ -1734,3 +1734,32 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(max-width:900px){
  .public-landing .public-nav nav a.model-nav-social{flex:0 0 32px!important;width:32px!important;height:32px!important;min-width:32px!important}
 }
+
+
+/* Ícone oficial do Instagram ao lado da ação de simulação */
+.public-landing .public-nav .model-nav-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:14px!important;flex:0 0 auto!important;min-width:max-content!important;
+ position:relative!important;z-index:60!important;overflow:visible!important;
+}
+.public-landing .public-nav .model-nav-actions .model-instagram-link{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;justify-content:center!important;
+ width:40px!important;height:40px!important;min-width:40px!important;
+ border:1px solid #ffffff55!important;border-radius:50%!important;
+ background:#ffffff14!important;color:#fff!important;
+ text-decoration:none!important;flex:0 0 40px!important;
+}
+.public-landing .public-nav .model-nav-actions .model-instagram-link svg{
+ display:block!important;width:22px!important;height:22px!important;stroke-width:2.2!important;
+}
+.public-landing .public-nav .model-nav-actions .model-instagram-link:hover{
+ background:#f28a2e!important;border-color:#f28a2e!important;
+}
+@media(max-width:560px){
+ .public-landing .public-nav .model-nav-actions{gap:7px!important}
+ .public-landing .public-nav .model-nav-actions .model-instagram-link{
+  width:34px!important;height:34px!important;min-width:34px!important;flex-basis:34px!important;
+ }
+ .public-landing .public-nav .model-nav-actions .model-instagram-link svg{width:19px!important;height:19px!important}
+}
