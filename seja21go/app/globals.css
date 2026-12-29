@@ -924,3 +924,66 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .public-landing .public-nav .public-brand img{width:145px;height:58px}
  .public-landing .model-footer>img{width:165px;height:88px}
 }
+
+/* Correção definitiva de exibição das marcas no cabeçalho e rodapé */
+.public-landing .public-nav{
+  display:flex !important;
+  align-items:center !important;
+  min-height:82px;
+}
+.public-landing .public-nav .public-brand{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  flex:0 0 220px !important;
+  width:220px !important;
+  min-width:220px !important;
+  height:76px !important;
+  background:transparent !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+.public-landing .public-nav .public-brand img.brand-logo{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:210px !important;
+  height:76px !important;
+  max-width:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  object-fit:contain !important;
+  object-position:left center !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  flex:none !important;
+}
+.public-landing .model-footer{
+  display:flex !important;
+  align-items:center !important;
+  gap:22px !important;
+  min-height:130px;
+}
+.public-landing .model-footer img.brand-logo{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  flex:0 0 210px !important;
+  width:210px !important;
+  height:100px !important;
+  max-width:none !important;
+  object-fit:contain !important;
+  object-position:left center !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+}
+@media(max-width:760px){
+ .public-landing .public-nav .public-brand{flex-basis:155px !important;width:155px !important;min-width:155px !important}
+ .public-landing .public-nav .public-brand img.brand-logo{width:150px !important;height:60px !important}
+ .public-landing .model-footer{flex-wrap:wrap !important;padding:24px 18px !important}
+ .public-landing .model-footer img.brand-logo{flex-basis:170px !important;width:170px !important;height:82px !important}
+}
