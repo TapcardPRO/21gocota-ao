@@ -1,6 +1,7 @@
 import {notFound} from "next/navigation";
 import {pool} from "@/lib/db";
-import QuoteModal, {consultantPortraitWatermark} from "./QuoteModal";
+import QuoteModal from "./QuoteModal";
+import {consultantPortraitWatermark} from "./consultantPortrait";
 import PublicVisualEdits from "./PublicVisualEdits";
 import PlansSection from "./PlansSection";
 import ComparisonsSection from "./ComparisonsSection";
