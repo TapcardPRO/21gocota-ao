@@ -27,7 +27,8 @@ export async function convertMovToMp4(file:File,onProgress:ProgressHandler):Prom
   const ffmpeg=await getFFmpeg();
   const inputName="input-"+Date.now()+".mov";
   const outputName="converted-"+Date.now()+".mp4";
-  ffmpeg.on("progress",({progress}:{progress:number})=>onProgress(Math.max(0,Math.min(100,Math.round(progress*100)))));
+  const handleProgress=({progress}:{progress:number})=>onProgress(Math.max(0,Math.min(100,Math.round(progress*100))));
+  ffmpeg.on("progress",handleProgress);
   try{
     const {fetchFile}=await import("@ffmpeg/util");
     await ffmpeg.writeFile(inputName,await fetchFile(file));
