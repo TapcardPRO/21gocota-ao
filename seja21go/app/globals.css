@@ -796,3 +796,59 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .model-join-banner{padding:27px 21px}
  .model-footer{padding:24px 18px}
 }
+
+
+/* Correção de contraste: textos explícitos em cada superfície da página pública */
+.public-landing .model-mutualism-grid article h3,
+.public-landing .model-highlight-grid article h3,
+.public-landing .model-plan-card h3,
+.public-landing .model-plan-card p,
+.public-landing .model-plan-card li,
+.public-landing .model-plan-footnote,
+.public-landing .model-faq-list summary,
+.public-landing .model-faq-list details p{color:#17334d}
+.public-landing .model-highlight-grid article p,
+.public-landing .model-mutualism-grid article p{color:#5d7083}
+.public-landing .model-plan-card>a{color:#fff}
+.public-landing .model-plan-ribbon{color:#fff}
+.public-landing .model-plan-tabs button{color:#344e67}
+.public-landing .model-plan-tabs button.active{color:#fff}
+.public-landing .model-comparisons .model-heading h2{color:#0b2d4d}
+.public-landing .model-comparisons .model-heading>p{color:#5e7185}
+.public-landing .model-compare-table thead th{color:#fff}
+.public-landing .model-compare-table tbody th{color:#28435e}
+.public-landing .model-compare-table tbody td{color:#344b61}
+.public-landing .model-compare-table tbody td.compare-featured{color:#8d4b16;background:#fff0df}
+.public-landing .model-join-banner h2{color:#fff}
+.public-landing .model-join-banner p{color:#f0f5fa}
+.public-landing .model-join-banner .model-join-kicker{color:#fff}
+.public-landing .model-join-actions .model-primary{color:#fff}
+.public-landing .model-join-whatsapp{color:#fff}
+.public-landing .model-differential-copy h2,
+.public-landing .model-differential-copy p,
+.public-landing .model-differential-list b,
+.public-landing .model-differential-list small,
+.public-landing .model-differential-list svg{color:#fff}
+.public-landing .model-differential .model-primary{color:#fff}
+.public-landing .model-consultant-card .model-consultant-info h2{color:#fff}
+.public-landing .model-consultant-card .model-consultant-info p{color:#e2ebf3}
+.public-landing .model-consultant-card .model-consultant-info .model-eyebrow{color:#ffc184}
+.public-landing .model-consultant-card .model-socials a{color:#ffc184}
+.public-landing .model-consultant-whatsapp{color:#fff}
+.public-landing .model-quote .public-quote-intro h2{color:#fff}
+.public-landing .model-quote .public-quote-intro p,
+.public-landing .model-quote .quote-assurance{color:#e0e9f2}
+.public-landing .model-quote .public-quote-form,
+.public-landing .model-quote .public-quote-form *{color:#20364d}
+.public-landing .model-quote .public-quote-form button{color:#fff}
+.public-landing .model-footer,
+.public-landing .model-footer b{color:#fff}
+.public-landing .model-footer span{color:#c3d0dd}
+.public-landing .model-footer>a{color:#ffc184}
+.public-landing .model-how .model-heading h2,
+.public-landing .model-how .model-steps h3{color:#fff}
+.public-landing .model-how .model-heading>p,
+.public-landing .model-how .model-steps p{color:#d5e0ea}
+.public-landing .model-how .model-eyebrow{color:#ffc184}
+.public-landing .model-how .model-steps> b,
+.public-landing .model-how .model-steps article>b{color:#ffc184}
