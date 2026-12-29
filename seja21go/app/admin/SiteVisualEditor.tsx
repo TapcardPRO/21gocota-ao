@@ -41,7 +41,7 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
  const drag=useRef<{el:HTMLElement;startX:number;startY:number;originX:number;originY:number;selector:string}|null>(null);
  const loadEdits=useCallback(async()=>{
   if(!slug)return;
-  const r=await fetch("/api/admin/site-edits?slug="+encodeURIComponent(slug),{cache:"no-store"});
+  const r=await fetch("/api/admin/site-edits?slug=global",{cache:"no-store"});
   const j=await r.json();if(!r.ok)throw Error(j.error||"Não foi possível carregar as edições.");
   const next=j.edits||{elements:{}};setEdits(next);
   const doc=frame.current?.contentDocument;if(doc)applyEdits(doc,next);
@@ -51,7 +51,7 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
  useEffect(()=>{const doc=frame.current?.contentDocument;if(doc)applyEdits(doc,edits);},[edits]);
  const save=useCallback(async(next:Edits)=>{
   setBusy(true);setMessage("Salvando alterações…");
-  try{const r=await fetch("/api/admin/site-edits",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug,edits:next})});const j=await r.json();if(!r.ok)throw Error(j.error||"Falha ao salvar.");setEdits(next);setMessage("Alterações salvas e publicadas na página.");}
+  try{const r=await fetch("/api/admin/site-edits",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:"global",edits:next})});const j=await r.json();if(!r.ok)throw Error(j.error||"Falha ao salvar.");setEdits(next);setMessage("Padrão global salvo e aplicado a todos os consultores.");}
   catch(e:any){setMessage(e.message||"Erro ao salvar.");}
   finally{setBusy(false);}
  },[slug]);
@@ -116,7 +116,7 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
   setBusy(true);setMessage("Enviando imagem…");
   try{
    const name=file.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9._-]/g,"-");
-   const blob=await upload("site/"+slug+"/"+Date.now()+"-"+name,file,{access:"public",handleUploadUrl:"/api/media/upload"});
+   const blob=await upload("site/global/"+Date.now()+"-"+name,file,{access:"public",handleUploadUrl:"/api/media/upload"});
    const next=updateEdit(selected.selector,{src:blob.url});setSelected(s=>s?{...s,src:blob.url}:s);await save(next);
   }catch(e:any){setMessage(e.message||"Não foi possível enviar a imagem.");}
   finally{setBusy(false);if(fileInput.current)fileInput.current.value="";}
@@ -124,8 +124,8 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
  function saveText(){if(!selected)return;const next=updateEdit(selected.selector,{text:draftText});void save(next);}
  return <section className="site-visual-editor">
   <div className="site-editor-toolbar">
-   <div><span className="eyebrow">EDITOR VISUAL DA PÁGINA</span><h2>Edite seu site clicando nele</h2><p>Selecione um consultor e altere os elementos diretamente na prévia.</p></div>
-   <label className="site-editor-site-select">Página<select value={slug} onChange={e=>{setSlug(e.target.value);setSelected(null);}}>{consultants.map(c=><option key={c.id} value={c.slug}>{c.full_name} · /{c.slug}</option>)}</select></label>
+   <div><span className="eyebrow">EDITOR VISUAL DA PÁGINA</span><h2>Edite seu site clicando nele</h2><p>As alterações salvas aqui viram padrão para todos os consultores, atuais e futuros. A seleção abaixo serve apenas para visualizar a página.</p></div>
+   <label className="site-editor-site-select">Prévia do consultor<select value={slug} onChange={e=>{setSlug(e.target.value);setSelected(null);}}>{consultants.map(c=><option key={c.id} value={c.slug}>{c.full_name} · /{c.slug}</option>)}</select></label>
   </div>
   <div className="site-editor-workspace">
    <div className="site-editor-preview"><div className="site-editor-preview-head"><b>PRÉVIA INTERATIVA</b><span>Arraste para mover · clique para editar</span><a href={slug?"/"+slug:"/"} target="_blank" rel="noreferrer">Abrir página ↗</a></div>
@@ -143,7 +143,7 @@ export default function SiteVisualEditor({consultants}:{consultants:Consultant[]
     </>}
     <div className="site-editor-status" role="status">{busy?"Processando…":message}</div>
     <button className="site-editor-save" type="button" onClick={()=>save(edits)} disabled={busy}>Salvar e publicar tudo</button>
-    <button className="site-editor-reset" type="button" onClick={async()=>{if(!confirm("Remover todas as edições desta página?"))return;await save({elements:{}});setSelected(null);}}>Desfazer todas as edições</button>
+    <button className="site-editor-reset" type="button" onClick={async()=>{if(!confirm("Remover todas as alterações do padrão global?"))return;await save({elements:{}});setSelected(null);}}>Desfazer todas as edições</button>
    </aside>
   </div>
  </section>;
