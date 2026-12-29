@@ -504,3 +504,128 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .model-comparisons{background:#f1f5f9}
  .model-consultant-section{padding-top:12px}
 }
+
+
+/* Refinamento premium: hierarquia tipográfica, ritmo e consistência visual */
+:root{
+ --navy:#071b35;
+ --navy2:#102f50;
+ --blue:#174b78;
+ --orange:#ed8428;
+ --ink:#172b40;
+ --muted:#697b8e;
+ --line:#e2e9f0;
+ --bg:#f5f7fa;
+}
+.public-landing{color:var(--ink);background:#fff;font-family:Inter,Arial,Helvetica,sans-serif}
+.public-nav{min-height:76px;padding:0 max(28px,calc((100vw - 1200px)/2));display:flex;align-items:center;gap:30px}
+.public-brand img{width:132px;height:auto;display:block}
+.public-nav nav{gap:clamp(14px,1.8vw,25px)}
+.public-nav nav a{font-size:12px;font-weight:650;color:#52657a}
+.public-nav-cta{display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border-radius:6px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1px}
+.model-hero-inner{max-width:1200px;min-height:590px;padding-top:82px;padding-bottom:82px;gap:76px}
+.model-hero-copy{max-width:610px}
+.model-eyebrow{font-size:10px;letter-spacing:1.65px;font-weight:800}
+.model-hero h1{max-width:590px;font-size:clamp(42px,4.3vw,59px);line-height:1.08;letter-spacing:-2.2px;font-weight:800}
+.model-hero-copy>p{max-width:510px;color:#d5e1ec;font-size:15px;line-height:1.85}
+.model-hero-actions{gap:12px;margin-top:28px}
+.model-primary,.model-whatsapp{min-height:48px;padding:0 19px;border-radius:6px;font-size:12px;font-weight:800}
+.model-hero-proof{gap:20px;margin-top:25px}
+.model-hero-proof span{font-size:11px;color:#d4e1ed}
+.model-hero-media{max-width:510px;justify-self:end}
+.model-consultant-chip{border:1px solid #e5ebf2;box-shadow:0 12px 32px #06172b25}
+.model-hero-bottom{max-width:1200px;margin:auto;padding:15px 28px}
+.model-hero-bottom span{font-size:10px;letter-spacing:.15px}
+.model-mutualism,.model-highlights,.model-how,.model-plans,.model-faq{padding-top:92px;padding-bottom:92px}
+.model-heading{max-width:720px;margin:0 auto 42px;text-align:center}
+.model-heading .model-eyebrow{margin-bottom:11px}
+.model-heading h2{margin:0;color:#123a5e;font-size:clamp(28px,3vw,38px);line-height:1.16;letter-spacing:-1.15px;font-weight:800}
+.model-heading>p{max-width:620px;margin:13px auto 0;color:#718195;font-size:14px;line-height:1.8}
+.model-mutualism{background:#f4f7fa}
+.model-mutualism-grid{max-width:1100px;margin:auto;gap:18px}
+.model-mutualism-grid article{min-height:220px;padding:30px 28px;border:1px solid #e5ebf1;border-radius:10px;box-shadow:0 5px 18px #102f4d06}
+.model-mutualism-grid h3{font-size:17px;font-weight:750}
+.model-mutualism-grid p{font-size:12px;line-height:1.75}
+.model-highlights{max-width:1200px;margin:auto;padding-left:28px;padding-right:28px}
+.model-highlight-grid{gap:14px}
+.model-highlight-grid article{padding:25px 22px;border-radius:9px;border-color:#e7edf3;background:#fff}
+.model-highlight-grid article h3{font-size:15px;font-weight:750;color:#183c5e}
+.model-highlight-grid article p{font-size:12px;line-height:1.75;color:#718195}
+.model-how{background:#f5f7fa}
+.model-steps{max-width:1080px;margin:auto;gap:18px}
+.model-steps article{padding:28px 25px;border:1px solid #e5ebf1;border-radius:9px;background:#fff}
+.model-steps article h3{font-size:15px;color:#183c5e}
+.model-steps article p{font-size:12px;line-height:1.75;color:#718195}
+.model-plans{background:#fff}
+.model-plans-content{max-width:1200px;margin:auto}
+.model-plan-tabs{margin-bottom:34px}
+.model-plan-tabs button{min-width:142px;padding:13px 18px;border-radius:6px;font-size:11px}
+.model-plan-grid{gap:16px}
+.model-plan-card{padding:25px 21px 20px;border:1px solid #e3eaf1;border-radius:9px;box-shadow:0 7px 22px #102f4d08}
+.model-plan-card h3{font-size:18px;letter-spacing:-.35px}
+.model-plan-card>p{font-size:11px;line-height:1.65;color:#74869a}
+.model-plan-card li{font-size:11px;line-height:1.55}
+.model-plan-card>a{min-height:44px;border-radius:6px;font-size:11px;letter-spacing:.1px}
+.model-plan-card.featured{border:1.5px solid #e99a55;box-shadow:0 10px 28px #a95b1812}
+.model-plan-footnote{margin-top:24px;color:#8190a1;font-size:10px}
+.model-comparisons{padding-top:90px;padding-bottom:90px;background:#f4f7fa}
+.model-comparison-inner{max-width:1120px}
+.model-comparisons .model-heading h2{font-size:clamp(28px,3vw,36px)}
+.model-table-wrap{border:1px solid #e1e8ef;border-radius:9px;box-shadow:0 8px 24px #102f4d08}
+.model-compare-table{font-size:11px}
+.model-compare-table th,.model-compare-table td{height:46px;padding:12px 15px}
+.model-compare-table thead th{height:50px;background:#123b61;font-size:11px;letter-spacing:.2px}
+.model-compare-table tbody th{font-size:11px;font-weight:700}
+.model-market-heading{margin-top:76px!important}
+.model-join-banner{border-radius:10px;padding:38px 42px}
+.model-join-banner h2{font-size:29px;letter-spacing:-.8px}
+.model-differential{padding:82px max(28px,calc((100vw - 1120px)/2));gap:70px}
+.model-differential-copy h2{font-size:clamp(29px,3vw,39px);line-height:1.15;letter-spacing:-1px}
+.model-differential-copy p{font-size:13px;line-height:1.85}
+.model-differential-list>div{padding:18px 20px;border-radius:8px}
+.model-faq{background:#fff}
+.model-faq-list{max-width:850px;gap:9px}
+.model-faq-list details{padding:19px 21px;border:1px solid #e5ebf1;border-radius:8px}
+.model-faq-list summary{font-size:12px}
+.model-faq-list details p{font-size:12px;line-height:1.8}
+.model-consultant-section{padding:18px 28px 82px;background:#f5f7fa}
+.model-consultant-card{max-width:980px;padding:28px;border:1px solid #e3eaf1;border-radius:10px}
+.model-consultant-info h2{font-size:22px;letter-spacing:-.4px}
+.model-consultant-info p{font-size:12px;line-height:1.8}
+.model-quote{padding:82px max(28px,calc((100vw - 1120px)/2));background:#eef3f8;gap:65px}
+.model-quote .public-quote-intro h2{font-size:clamp(29px,3vw,38px);line-height:1.15;letter-spacing:-1px}
+.model-quote .public-quote-intro p{font-size:13px;line-height:1.8}
+.model-quote .public-quote-form{padding:30px;border:1px solid #e0e8ef;border-radius:10px;box-shadow:0 12px 32px #102f4d0b}
+.model-footer{max-width:1200px;padding-top:28px;padding-bottom:28px}
+@media(max-width:900px){
+ .public-nav{padding:0 20px;gap:16px}
+ .model-hero-inner{gap:38px;padding-left:24px;padding-right:24px}
+ .model-differential{padding:70px 28px;gap:35px}
+ .model-quote{padding:70px 28px;gap:35px}
+}
+@media(max-width:760px){
+ .public-nav{padding:9px 14px;min-height:66px}
+ .public-brand img{width:112px}
+ .public-nav nav{gap:17px}
+ .public-nav nav a{font-size:10px}
+ .public-nav-cta{font-size:9px;padding:10px 12px}
+ .model-hero-inner{min-height:0;padding:58px 20px 55px;gap:38px}
+ .model-hero h1{font-size:39px;line-height:1.1;letter-spacing:-1.5px}
+ .model-hero-copy>p{font-size:13px;line-height:1.8}
+ .model-hero-proof{flex-wrap:wrap;gap:10px 16px}
+ .model-hero-bottom{padding:14px 18px;flex-wrap:wrap}
+ .model-mutualism,.model-highlights,.model-how,.model-plans,.model-faq{padding:62px 18px}
+ .model-heading{margin-bottom:30px}
+ .model-heading h2{font-size:28px}
+ .model-mutualism-grid{gap:12px}
+ .model-mutualism-grid article{min-height:0;padding:24px 20px}
+ .model-plan-tabs{top:72px}
+ .model-plan-grid{gap:13px}
+ .model-comparisons{padding:62px 14px}
+ .model-differential{padding:60px 20px}
+ .model-consultant-section{padding:10px 16px 58px}
+ .model-consultant-card{padding:18px}
+ .model-quote{padding:60px 18px;gap:25px}
+ .model-quote .public-quote-form{padding:20px}
+ .model-footer{padding:22px 17px}
+}
