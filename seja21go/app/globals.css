@@ -1687,3 +1687,29 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .public-landing .model-nav-social svg{width:17px!important;height:17px!important}
  .public-landing .model-nav-actions .public-nav-cta{font-size:9px!important;padding:10px 9px!important}
 }
+
+
+/* Ícones sociais sempre aparentes no topo, ao lado da simulação */
+.public-landing .public-nav .model-nav-actions{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;justify-content:flex-end!important;gap:12px!important;
+ flex:0 0 auto!important;min-width:max-content!important;overflow:visible!important;
+ position:relative!important;z-index:50!important;
+}
+.public-landing .public-nav .model-nav-actions .model-nav-social{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;justify-content:center!important;
+ width:38px!important;height:38px!important;min-width:38px!important;
+ border:1px solid #ffad62!important;border-radius:50%!important;
+ background:#fff!important;color:#09213b!important;
+ font-size:25px!important;font-weight:900!important;line-height:1!important;
+ text-decoration:none!important;box-shadow:0 3px 12px #0003!important;
+}
+.public-landing .public-nav .model-nav-actions .model-nav-social.facebook{font-family:Arial,sans-serif!important;font-size:25px!important}
+.public-landing .public-nav .model-nav-actions .model-nav-social.instagram{font-family:Arial,sans-serif!important;font-size:31px!important}
+.public-landing .public-nav .model-nav-actions .public-nav-cta{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+@media(max-width:560px){
+ .public-landing .public-nav .model-nav-actions{gap:6px!important}
+ .public-landing .public-nav .model-nav-actions .model-nav-social{width:32px!important;height:32px!important;min-width:32px!important;font-size:21px!important}
+ .public-landing .public-nav .model-nav-actions .model-nav-social.instagram{font-size:26px!important}
+}
