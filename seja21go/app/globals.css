@@ -421,3 +421,33 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .model-hero-media>video{height:min(65vh,440px);max-height:440px;max-width:100%;width:auto;aspect-ratio:9/16}
  .model-hero-media:has(>video) .model-consultant-chip{left:0;bottom:-2px}
 }
+
+
+/* Editor de recorte de imagens do perfil e banner */
+.crop-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#06172bd9;backdrop-filter:blur(5px)}
+.crop-modal{width:min(100%,620px);max-height:94vh;overflow:auto;padding:22px;border:1px solid #e5ebf2;border-radius:18px;background:#fff;box-shadow:0 28px 90px #0005}
+.crop-modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.crop-modal-head .eyebrow{margin:0}
+.crop-modal-head h3{margin:6px 0 0;color:#102f4d}
+.crop-close{width:38px;height:38px;padding:0!important;border-radius:50%!important;background:#eef2f6!important;color:#344b63!important;font-size:25px!important}
+.crop-help{margin:10px 0 15px;color:#6d7d90;font-size:12px;line-height:1.5}
+.crop-stage{position:relative;width:100%;height:min(52vh,390px);min-height:230px;overflow:hidden;border-radius:12px;background:#091a2c}
+.crop-controls{display:grid;gap:15px;margin-top:18px}
+.crop-controls label{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:12px;color:#35475c;font-size:12px;font-weight:800}
+.crop-controls input[type=range]{width:100%;accent-color:#ed862c}
+.crop-rotate{display:flex;gap:10px;flex-wrap:wrap}
+.crop-rotate button,.crop-actions button{margin:0!important;padding:11px 14px!important;border:0;border-radius:9px;background:#eaf0f6;color:#29435e;font-size:12px;font-weight:800}
+.crop-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #e8edf2}
+.crop-actions button{background:#f28a2c;color:#fff}
+.crop-actions button.crop-cancel{background:#eaf0f6;color:#29435e}
+.crop-actions button:disabled{opacity:.55;cursor:not-allowed}
+.hero-preview video{display:block;width:auto;max-width:100%;max-height:380px;border-radius:14px;background:#071b35}
+.upload-status{padding:10px 12px;border-radius:8px;background:#fff4e9;color:#a6530b;font-size:12px;font-weight:800}
+@media(max-width:600px){
+ .crop-modal-backdrop{padding:8px;align-items:center}
+ .crop-modal{padding:16px;border-radius:14px;max-height:96dvh}
+ .crop-stage{height:42vh;min-height:210px}
+ .crop-actions{position:sticky;bottom:-16px;padding:14px 0 4px;background:#fff}
+ .crop-actions button{flex:1}
+ .crop-rotate button{flex:1}
+}
