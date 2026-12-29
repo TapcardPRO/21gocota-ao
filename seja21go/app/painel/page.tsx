@@ -2,6 +2,7 @@ import { currentUser, isAdmin } from "@/lib/session";
 import { redirect } from "next/navigation";
 import ProfileEditor from "./ProfileEditor";
 import LeadsPanel from "./LeadsPanel";
+import LogoutButton from "./LogoutButton";
 import { LayoutDashboard, Globe, CreditCard, Settings, ShieldCheck, ArrowUpRight, Sparkles, UserRound, FileText } from "lucide-react";
 
 export default async function PanelPage(){
@@ -20,6 +21,7 @@ export default async function PanelPage(){
    <a href="#licenca"><CreditCard size={18}/> Minha licença</a>
    <p className="side-label consultant-side-spacer">PREFERÊNCIAS</p>
    <a href="#perfil"><Settings size={18}/> Configurações</a>
+   <LogoutButton/>
    <div className="consultant-sidebar-bottom"><div className="secure-icon"><ShieldCheck size={17}/></div><div><b>Ambiente seguro</b><small>Seus dados protegidos</small></div></div>
   </aside>
   <section className="main-area consultant-main" id="inicio">
