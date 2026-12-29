@@ -28,3 +28,10 @@
 .share-actions button.share-secondary{background:var(--navy2)}
 .site-address p{margin:0;color:var(--muted)}
 .profile-form input[type=file]{cursor:pointer}
+
+/* Official 21 Go brand assets */
+.brand-logo{display:block;width:min(100%,310px);height:auto;object-fit:contain;margin:0 0 22px;background:#000;border-radius:8px}
+.sidebar-logo{display:block;width:100%;max-width:205px;height:auto;object-fit:contain;margin:0 0 28px;background:#000;border-radius:8px}
+.admin-logo{display:block;width:min(100%,300px);height:auto;object-fit:contain;margin:0 0 24px;background:#000;border-radius:8px}
+.public-logo{display:block;width:min(100%,360px);height:auto;object-fit:contain;margin:0 auto 24px;background:#000;border-radius:8px}
+@media(max-width:760px){.sidebar-logo{width:155px;min-width:130px;margin:0 10px 0 0}.brand-logo{width:min(100%,270px)}.public-logo{width:min(100%,100%)} }
