@@ -1631,3 +1631,34 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .public-landing .model-how .model-steps article>b{font-size:14px!important}
  .public-landing .model-how .model-steps p{font-size:12px!important}
 }
+
+
+/* Perguntas de perfil do veículo na simulação */
+.quote-modal-card .public-quote-choice{
+ min-width:0;margin:2px 0 0;padding:0;border:0;
+}
+.quote-modal-card .public-quote-choice legend{
+ margin:0 0 9px;padding:0;color:#263f57;font-size:12px;
+ font-weight:850;line-height:1.5;
+}
+.quote-modal-card .public-quote-choice>div{
+ display:grid;grid-template-columns:1fr 1fr;gap:5px;
+ padding:4px;border:1px solid #d8e0e9;border-radius:12px;background:#eef2f7;
+}
+.quote-modal-card .public-quote-choice>div label{
+ position:relative;display:block;cursor:pointer;
+}
+.quote-modal-card .public-quote-choice input{
+ position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;
+}
+.quote-modal-card .public-quote-choice span{
+ display:flex;align-items:center;justify-content:center;min-height:42px;
+ border-radius:9px;color:#52657a;font-size:13px;font-weight:850;
+ transition:background .18s,color .18s,box-shadow .18s;
+}
+.quote-modal-card .public-quote-choice input:checked+span{
+ background:#e98231;color:#fff;box-shadow:0 3px 8px #a94c1433;
+}
+.quote-modal-card .public-quote-choice input:focus-visible+span{
+ outline:3px solid #174b78;outline-offset:2px;
+}
