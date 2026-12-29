@@ -1187,3 +1187,15 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 }
 .quote-modal-card .public-quote-form h3{color:#17334d!important}
 @media(max-width:600px){.quote-modal-card .public-quote-form{padding:15px!important}}
+
+
+/* Marca d'água do consultor no banner principal */
+.model-hero-watermark{
+ position:absolute;z-index:0;right:24%;bottom:0;height:94%;width:auto;max-width:48%;
+ object-fit:contain;object-position:center bottom;opacity:.23;
+ mix-blend-mode:screen;pointer-events:none;user-select:none;
+ filter:saturate(.82) contrast(1.06);
+}
+@media(max-width:760px){
+ .model-hero-watermark{right:0;height:68%;max-width:78%;opacity:.16}
+}
