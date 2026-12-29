@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 20 350 450" role="img" aria-labelledby="title">
+<title id="title">Símbolo 21 Go</title>
+<g fill="none" stroke="#f7941d" stroke-width="35" stroke-linecap="round">
+<path d="M168 445 A214 214 0 1 1 444 445"/>
+<path d="M244 378 A137 137 0 1 1 366 378"/>
+</g>
+<path d="M354 214c-27 0-49 22-49 49 0 38 49 88 49 88s49-50 49-88c0-27-22-49-49-49z" fill="#b6df00"/>
+<circle cx="354" cy="263" r="25" fill="#071b35"/>
+<path d="M314 361l-17 22c-6 8 0 19 10 19h8l19-27z" fill="#f7941d"/>
+</svg>
