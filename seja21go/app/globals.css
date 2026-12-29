@@ -271,3 +271,25 @@
 .model-quote{scroll-margin-top:15px}.model-footer{max-width:1200px;margin:auto;padding:25px 28px;display:flex;align-items:center;gap:18px;border-top:1px solid #edf1f5;color:#8997a7}.model-footer>img{width:130px}.model-footer>div{flex:1}.model-footer b,.model-footer span{display:block}.model-footer b{color:#344d66;font-size:11px}.model-footer span{margin-top:5px;font-size:10px;line-height:1.5}.model-footer>a{color:#1c5a8a;font-size:10px;font-weight:800}
 @media(max-width:900px){.model-highlight-grid,.model-plan-grid{grid-template-columns:repeat(2,1fr)}.model-hero-inner{gap:35px}.model-differential{gap:28px}}
 @media(max-width:760px){.model-hero-inner{grid-template-columns:1fr;min-height:0;padding:52px 21px 55px;gap:40px}.model-hero h1{font-size:41px;letter-spacing:-1.5px}.model-hero-copy>p{font-size:13px}.model-hero-media{min-height:200px}.model-consultant-chip{left:5px;bottom:-23px}.model-hero-bottom{justify-content:flex-start;gap:12px;padding:15px 20px}.model-highlights,.model-how,.model-plans,.model-faq{padding:60px 18px}.model-highlight-grid,.model-plan-grid,.model-steps{grid-template-columns:1fr}.model-heading{margin-bottom:28px}.model-heading h2{font-size:28px}.model-differential{grid-template-columns:1fr;gap:28px;padding:57px 20px}.model-differential-copy h2{font-size:30px}.model-consultant-section{padding:0 16px 55px}.model-consultant-card{align-items:flex-start;flex-wrap:wrap;padding:17px;gap:13px}.model-consultant-card>img,.model-consultant-avatar{width:62px;height:62px;flex-basis:62px}.model-consultant-info{min-width:0;flex:1}.model-consultant-whatsapp{margin-left:75px}.model-footer{padding:21px 17px;flex-wrap:wrap}.model-footer>img{width:105px}.model-footer>div{min-width:170px}.model-footer>a{margin-left:auto}}
+
+
+/* Detailed plan cards and benefit grid */
+.model-highlight-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.model-plan-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 28px}
+.model-plan-tabs button{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;border:1px solid #dfe7ef;border-radius:9px;background:#fff;color:#53687e;font-size:12px;font-weight:800;cursor:pointer}
+.model-plan-tabs button svg{width:17px}.model-plan-tabs button.active{border-color:#153e63;background:#12395d;color:#fff;box-shadow:0 7px 18px #102f4d20}
+.model-plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.model-plan-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:22px 19px 19px;border:1px solid #e3eaf1;border-radius:14px;background:#fff;box-shadow:0 8px 24px #102f4d08}
+.model-plan-card.featured{border:2px solid #ee8b35;box-shadow:0 12px 30px #e88a321c}
+.model-plan-ribbon{align-self:flex-start;margin:-23px 0 14px;padding:6px 9px;border-radius:0 0 7px 7px;background:#ef8b36;color:#fff;font-size:8px;font-weight:900;letter-spacing:1px}
+.model-plan-card h3{margin:2px 0 6px;color:#153653;font-size:19px}.model-plan-card>p{min-height:34px;margin:0 0 14px;color:#8190a2;font-size:10px;line-height:1.5}
+.model-plan-card ul{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none;flex:1}
+.model-plan-card li{display:flex;align-items:flex-start;gap:7px;color:#52677c;font-size:10px;line-height:1.45}
+.model-plan-card li svg{flex:0 0 13px;width:13px;height:13px;color:#2b9660;margin-top:0}
+.model-plan-card>a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:8px;background:#f28a2c;color:white;font-size:10px;font-weight:850}
+.model-plan-card>a svg{width:14px}.model-category-panel{max-width:620px;margin:auto;padding:38px 28px;text-align:center;border:1px solid #e2eaf1;border-radius:16px;background:#f8fafc}
+.model-category-icon{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 14px;border-radius:14px;background:#eaf1f7;color:#194e78}.model-category-icon svg{width:26px;height:26px}
+.model-category-panel h3{margin:0 0 9px;color:#183550;font-size:20px}.model-category-panel p{max-width:500px;margin:0 auto 19px;color:#77879a;font-size:12px;line-height:1.75}
+.model-plan-footnote{max-width:850px;margin:20px auto 0;color:#8b98a7;text-align:center;font-size:10px;line-height:1.6}
+@media(max-width:1000px){.model-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.model-highlight-grid{grid-template-columns:1fr}.model-plan-grid{grid-template-columns:1fr}.model-plan-card>p{min-height:0}.model-plan-tabs{gap:7px}.model-plan-tabs button{padding:11px 12px;font-size:10px}}
