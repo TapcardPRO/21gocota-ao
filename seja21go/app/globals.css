@@ -875,3 +875,23 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(max-width:760px){
   .public-landing .model-footer>img{width:145px}
 }
+
+
+/* Cabeçalho: a logo SVG tem lettering azul-marinho; criar superfície clara para leitura */
+.public-landing .public-nav .public-brand img{
+  display:block;
+  width:180px;
+  height:58px;
+  padding:5px 9px;
+  box-sizing:border-box;
+  object-fit:contain;
+  background:#fff;
+  border-radius:9px;
+}
+@media(max-width:760px){
+  .public-landing .public-nav .public-brand img{
+    width:150px;
+    height:52px;
+    padding:5px 8px;
+  }
+}
