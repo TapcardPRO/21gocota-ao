@@ -10,9 +10,9 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   icons: {
-    icon: "/21go-symbol.svg",
-    shortcut: "/21go-symbol.svg",
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: "/21go-home-icon-v2.png",
+    shortcut: "/21go-home-icon-v2.png",
+    apple: [{ url: "/21go-home-icon-v2.png", sizes: "180x180", type: "image/png" }],
   },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
